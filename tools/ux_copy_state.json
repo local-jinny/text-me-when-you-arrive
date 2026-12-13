@@ -1,0 +1,2046 @@
+[
+ {
+  "page": "1. 인트로",
+  "kind": "본문",
+  "where": "제목 아래 소개 문장 (<br> = 줄바꿈)",
+  "file": "index.html",
+  "raw": "9월부터 12월까지, 지니의 귀갓길을 따라가 봅니다.<br>가족이 보낸 안부는 하늘의 별이 됩니다.",
+  "names": [],
+  "ctx": "\">9월부터 12월까지, 지니의 귀갓길을 따라가 봅니다.<br>가족이 보낸 안부는 하늘의 별이 됩니다.</p>",
+  "id": "U001",
+  "count": 1
+ },
+ {
+  "page": "1. 인트로",
+  "kind": "버튼",
+  "where": "첫 화면 노란 버튼",
+  "file": "index.html",
+  "raw": "출발하기",
+  "names": [],
+  "ctx": "\n          출발하기\n",
+  "id": "U002",
+  "count": 1
+ },
+ {
+  "page": "1. 인트로",
+  "kind": "버튼",
+  "where": "아이콘 버튼 이름 (달)",
+  "file": "index.html",
+  "raw": "하룻밤",
+  "names": [],
+  "ctx": "<span class=\"label\">하룻밤</span>",
+  "id": "U003",
+  "count": 1
+ },
+ {
+  "page": "1. 인트로",
+  "kind": "버튼",
+  "where": "아이콘 버튼 이름 (별)",
+  "file": "index.html",
+  "raw": "하늘 지도",
+  "names": [],
+  "ctx": "<span class=\"label\">하늘 지도</span>",
+  "id": "U004",
+  "count": 1
+ },
+ {
+  "page": "1. 인트로",
+  "kind": "버튼 설명",
+  "where": "아이콘 버튼 (달) 화면 읽기용 설명",
+  "file": "index.html",
+  "raw": "하룻밤: 귀갓길을 걷는다",
+  "names": [],
+  "ctx": "aria-label=\"하룻밤: 귀갓길을 걷는다\"",
+  "id": "U005",
+  "count": 1
+ },
+ {
+  "page": "1. 인트로",
+  "kind": "버튼 설명",
+  "where": "아이콘 버튼 (별) 화면 읽기용 설명",
+  "file": "index.html",
+  "raw": "하늘 지도: 걱정이 어둠 속에 쌓인다",
+  "names": [],
+  "ctx": "aria-label=\"하늘 지도: 걱정이 어둠 속에 쌓인다\"",
+  "id": "U006",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "제목",
+  "where": "ABOUT 제목",
+  "file": "src/screen-intro.js",
+  "raw": "도착하면 연락해",
+  "names": [],
+  "ctx": "<h2>도착하면 연락해</h2>",
+  "id": "U007",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "ABOUT 설명",
+  "file": "src/screen-intro.js",
+  "raw": "해가 짧아지는 계절, 가족 단톡방의 안부 메시지를<br>수원시의 일몰·달 데이터 위에 겹쳐 그린 귀갓길 이야기입니다.",
+  "names": [],
+  "ctx": "<p>해가 짧아지는 계절, 가족 단톡방의 안부 메시지를<br>수원시의 일몰·달 데이터 위에 겹쳐 그린 귀갓길 이야기입니다.</p>",
+  "id": "U008",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "소제목",
+  "where": "01 단계 이름",
+  "file": "src/screen-intro.js",
+  "raw": "01 · 수집 기간",
+  "names": [],
+  "ctx": null,
+  "id": "U009",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "제목",
+  "where": "01 제목",
+  "file": "src/screen-intro.js",
+  "raw": "${f(ms[0].night)} – ${f(last)}의 대화",
+  "names": [
+   "첫 날짜",
+   "마지막 날짜"
+  ],
+  "ctx": "<h3>${f(ms[0].night)} – ${f(last)}의 대화</h3>",
+  "id": "U010",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "01 숫자 아래 단위 ①",
+  "file": "src/screen-intro.js",
+  "raw": "개의 밤",
+  "names": [],
+  "ctx": "<span>개의 밤</span>",
+  "id": "U011",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "01 숫자 아래 단위 ②",
+  "file": "src/screen-intro.js",
+  "raw": "일의 하늘",
+  "names": [],
+  "ctx": "<span>일의 하늘</span>",
+  "id": "U012",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "01 설명",
+  "file": "src/screen-intro.js",
+  "raw": "${f(R.start)}부터 ${f(last)}까지, ${D.nights.length}번의 밤 동안 ${ms.length + mine.length}개의 메시지가 오갔습니다.<br>또 다른 하늘은 마지막 날부터 관람자의 별로 이어집니다.",
+  "names": [
+   "지도 시작일",
+   "마지막 날짜",
+   "밤 수",
+   "메시지 수"
+  ],
+  "ctx": "<p>${f(R.start)}부터 ${f(last)}까지, ${D.nights.length}번의 밤 동안 ${ms.length + mine.length}개의 메시지가 오갔습니다.<br>또 다른 하늘은 마지막 날부터 관람자의 별로 이어집니다.</p>",
+  "id": "U013",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "소제목",
+  "where": "02 단계 이름",
+  "file": "src/screen-intro.js",
+  "raw": "02 · 첫 번째 데이터",
+  "names": [],
+  "ctx": null,
+  "id": "U014",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "제목",
+  "where": "02 제목",
+  "file": "src/screen-intro.js",
+  "raw": "가족 단톡방 내보내기",
+  "names": [],
+  "ctx": "<h3>가족 단톡방 내보내기</h3>",
+  "id": "U015",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "02 숫자 아래 설명 ①",
+  "file": "src/screen-intro.js",
+  "raw": "부모님이 나에게 보낸 메시지 (아빠 ${dad} · 엄마 ${mom})",
+  "names": [
+   "아빠 수",
+   "엄마 수"
+  ],
+  "ctx": "<span>부모님이 나에게 보낸 메시지 (아빠 ${dad} · 엄마 ${mom})</span>",
+  "id": "U016",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "02 숫자 아래 설명 ②",
+  "file": "src/screen-intro.js",
+  "raw": "내가 부모님께 보낸 메시지 (답장 ${reply} · 선톡 ${first})",
+  "names": [
+   "답장 수",
+   "먼저 수"
+  ],
+  "ctx": "<span>내가 부모님께 보낸 메시지 (답장 ${reply} · 선톡 ${first})</span>",
+  "id": "U017",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "02 설명 (<b> = 굵게)",
+  "file": "src/screen-intro.js",
+  "raw": "대화 내용 텍스트 파일 안에서 <b>귀가와 안부에 관한 메시지</b>를 직접 골라 정리했습니다.",
+  "names": [],
+  "ctx": "<p>대화 내용 텍스트 파일 안에서 <b>귀가와 안부에 관한 메시지</b>를 직접 골라 정리했습니다.</p>",
+  "id": "U018",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "소제목",
+  "where": "03 단계 이름",
+  "file": "src/screen-intro.js",
+  "raw": "03 · 두 번째 데이터",
+  "names": [],
+  "ctx": null,
+  "id": "U019",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "제목",
+  "where": "03 제목",
+  "file": "src/screen-intro.js",
+  "raw": "${L.name}시의 일몰 시각과 달의 모양",
+  "names": [
+   "지역"
+  ],
+  "ctx": "<h3>${L.name}시의 일몰 시각과 달의 모양</h3>",
+  "id": "U020",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "03 숫자 아래 설명 ①",
+  "file": "src/screen-intro.js",
+  "raw": "${f(R.start)} 일몰",
+  "names": [
+   "시작일"
+  ],
+  "ctx": "<span>${f(R.start)} 일몰</span>",
+  "id": "U021",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "03 숫자 아래 설명 ②",
+  "file": "src/screen-intro.js",
+  "raw": "${f(last)} 일몰",
+  "names": [
+   "마지막 날짜"
+  ],
+  "ctx": "<span>${f(last)} 일몰</span>",
+  "id": "U022",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "03 설명",
+  "file": "src/screen-intro.js",
+  "raw": "위도 ${L.lat}°, 경도 ${L.lon}°에서 NOAA 태양 위치 근사식으로 날마다 계산했고,<br>달의 모양은 삭망월(29.53일)로 근사했습니다.",
+  "names": [
+   "위도",
+   "경도"
+  ],
+  "ctx": "<p>위도 ${L.lat}°, 경도 ${L.lon}°에서 NOAA 태양 위치 근사식으로 날마다 계산했고,<br>달의 모양은 삭망월(29.53일)로 근사했습니다.</p>",
+  "id": "U023",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "소제목",
+  "where": "04 단계 이름",
+  "file": "src/screen-intro.js",
+  "raw": "04 · 데이터 가공",
+  "names": [],
+  "ctx": null,
+  "id": "U024",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "제목",
+  "where": "04 제목",
+  "file": "src/screen-intro.js",
+  "raw": "메시지마다 붙인 항목",
+  "names": [],
+  "ctx": "<h3>메시지마다 붙인 항목</h3>",
+  "id": "U025",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 1행 (왼쪽) · 04·05 같은 이름",
+  "file": "src/screen-intro.js",
+  "raw": "보낸 사람",
+  "names": [],
+  "ctx": "<span>보낸 사람</span><span>",
+  "id": "U026",
+  "count": 2
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 1행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "엄마 · 아빠 · 나",
+  "names": [],
+  "ctx": "</span><span>엄마 · 아빠 · 나</span>",
+  "id": "U027",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 2행 (왼쪽) · 04·05 같은 이름",
+  "file": "src/screen-intro.js",
+  "raw": "보낸 시각",
+  "names": [],
+  "ctx": "<span>보낸 시각</span><span>",
+  "id": "U028",
+  "count": 2
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 2행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "해가 지기 몇 분 전 / 진 지 몇 분 뒤",
+  "names": [],
+  "ctx": "</span><span>해가 지기 몇 분 전 / 진 지 몇 분 뒤</span>",
+  "id": "U029",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 3행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "분류",
+  "names": [],
+  "ctx": "<span>분류</span><span>",
+  "id": "U030",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 3행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "도착 · 안부",
+  "names": [],
+  "ctx": "</span><span>도착 · 안부</span>",
+  "id": "U031",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 4행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "유형",
+  "names": [],
+  "ctx": "<span>유형</span><span>",
+  "id": "U032",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 4행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "픽업 · 위치 확인 · 귀가 시각 확인 · 재촉·걱정 · 식사·날씨 안부 …",
+  "names": [],
+  "ctx": "</span><span>픽업 · 위치 확인 · 귀가 시각 확인 · 재촉·걱정 · 식사·날씨 안부 …</span>",
+  "id": "U033",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 5행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "말투",
+  "names": [],
+  "ctx": "<span>말투</span><span>",
+  "id": "U034",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 5행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "다정 · 걱정 · 재촉 · 확인 · 알림 · 미안 · 짧은 응답",
+  "names": [],
+  "ctx": "</span><span>다정 · 걱정 · 재촉 · 확인 · 알림 · 미안 · 짧은 응답</span>",
+  "id": "U035",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 6행 (왼쪽) · 04·05 같은 이름",
+  "file": "src/screen-intro.js",
+  "raw": "몰림",
+  "names": [],
+  "ctx": "<span>몰림</span><span>",
+  "id": "U036",
+  "count": 2
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 6행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "엄마가 ${M.BURST.windowMin}분 안에 ${M.BURST.minCount}번 이상 보낸 밤",
+  "names": [
+   "몇 분",
+   "몇 번"
+  ],
+  "ctx": "</span><span>엄마가 ${M.BURST.windowMin}분 안에 ${M.BURST.minCount}번 이상 보낸 밤</span>",
+  "id": "U037",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 7행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "답장",
+  "names": [],
+  "ctx": "<span>답장</span><span>",
+  "id": "U038",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 7행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "답했는지 · 답하기까지 걸린 시간 · 내가 먼저 꺼낸 말인지",
+  "names": [],
+  "ctx": "</span><span>답했는지 · 답하기까지 걸린 시간 · 내가 먼저 꺼낸 말인지</span>",
+  "id": "U039",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 8행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "그 밤의 결과",
+  "names": [],
+  "ctx": "<span>그 밤의 결과</span><span>",
+  "id": "U040",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "04 표 8행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "아빠·엄마 픽업 · 혼자 귀가 · 외박 · 답 없음",
+  "names": [],
+  "ctx": "</span><span>아빠·엄마 픽업 · 혼자 귀가 · 외박 · 답 없음</span>",
+  "id": "U041",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "소제목",
+  "where": "05 단계 이름",
+  "file": "src/screen-intro.js",
+  "raw": "05 · 시각화 규칙",
+  "names": [],
+  "ctx": null,
+  "id": "U042",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "제목",
+  "where": "05 제목",
+  "file": "src/screen-intro.js",
+  "raw": "데이터가 화면에 어떻게 그려지는가",
+  "names": [],
+  "ctx": "<h3>데이터가 화면에 어떻게 그려지는가</h3>",
+  "id": "U043",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 1행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "날짜",
+  "names": [],
+  "ctx": "<span>날짜</span><span>",
+  "id": "U044",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 1행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "하늘 지도의 가로 자리",
+  "names": [],
+  "ctx": "</span><span>하늘 지도의 가로 자리</span>",
+  "id": "U045",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 2행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "하늘 지도의 높이 · 귀갓길을 걷는 거리 · 행성계 궤도 위 자리",
+  "names": [],
+  "ctx": "</span><span>하늘 지도의 높이 · 귀갓길을 걷는 거리 · 행성계 궤도 위 자리</span>",
+  "id": "U046",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 3행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "별의 모양과 색 (아빠 작은 별 · 엄마 번지는 별 · 나 흰 마름모)",
+  "names": [],
+  "ctx": "</span><span>별의 모양과 색 (아빠 작은 별 · 엄마 번지는 별 · 나 흰 마름모)</span>",
+  "id": "U047",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 4행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "글자 수",
+  "names": [],
+  "ctx": "<span>글자 수</span><span>",
+  "id": "U048",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 4행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "별과 위성의 크기",
+  "names": [],
+  "ctx": "</span><span>별과 위성의 크기</span>",
+  "id": "U049",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 5행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "일몰 시각",
+  "names": [],
+  "ctx": "<span>일몰 시각</span><span>",
+  "id": "U050",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 5행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "분홍 일몰 선 · 하늘의 색",
+  "names": [],
+  "ctx": "</span><span>분홍 일몰 선 · 하늘의 색</span>",
+  "id": "U051",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 6행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "해 진 뒤 경과",
+  "names": [],
+  "ctx": "<span>해 진 뒤 경과</span><span>",
+  "id": "U052",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 6행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "하늘의 어두움 · 알림음의 높이",
+  "names": [],
+  "ctx": "</span><span>하늘의 어두움 · 알림음의 높이</span>",
+  "id": "U053",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 7행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "달의 나이",
+  "names": [],
+  "ctx": "<span>달의 나이</span><span>",
+  "id": "U054",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 7행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "하늘의 달 모양",
+  "names": [],
+  "ctx": "</span><span>하늘의 달 모양</span>",
+  "id": "U055",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 8행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "귀갓길에서 화면이 번쩍이는 빛",
+  "names": [],
+  "ctx": "</span><span>귀갓길에서 화면이 번쩍이는 빛</span>",
+  "id": "U056",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 9행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "먼저 꺼낸 말",
+  "names": [],
+  "ctx": "<span>먼저 꺼낸 말</span><span>",
+  "id": "U057",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 9행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "금빛 테두리",
+  "names": [],
+  "ctx": "</span><span>금빛 테두리</span>",
+  "id": "U058",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 10행 (왼쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "답하지 않은 말",
+  "names": [],
+  "ctx": "<span>답하지 않은 말</span><span>",
+  "id": "U059",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "05 표 10행 (오른쪽)",
+  "file": "src/screen-intro.js",
+  "raw": "속이 빈 별",
+  "names": [],
+  "ctx": "</span><span>속이 빈 별</span>",
+  "id": "U060",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "소제목",
+  "where": "06 단계 이름",
+  "file": "src/screen-intro.js",
+  "raw": "06 · 개인정보",
+  "names": [],
+  "ctx": null,
+  "id": "U061",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "제목",
+  "where": "06 제목",
+  "file": "src/screen-intro.js",
+  "raw": "주인공의 이름은 지니, 장소는 수원시",
+  "names": [],
+  "ctx": "<h3>주인공의 이름은 지니, 장소는 수원시</h3>",
+  "id": "U062",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "본문",
+  "where": "06 설명",
+  "file": "src/screen-intro.js",
+  "raw": "건강·주소처럼 민감한 메시지는 고르지 않았고, 원본 대화는 공개하지 않습니다.",
+  "names": [],
+  "ctx": "<p>건강·주소처럼 민감한 메시지는 고르지 않았고, 원본 대화는 공개하지 않습니다.</p>",
+  "id": "U063",
+  "count": 1
+ },
+ {
+  "page": "2. 인트로 · 이 작업의 데이터",
+  "kind": "버튼",
+  "where": "맨 아래 노란 버튼",
+  "file": "src/screen-intro.js",
+  "raw": "출발하기",
+  "names": [],
+  "ctx": "data-go=\"prologue\">출발하기 <svg",
+  "id": "U064",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "소제목",
+  "where": "본문 위 작은 글씨",
+  "file": "src/screen-story.js",
+  "raw": "PROLOGUE",
+  "names": [],
+  "ctx": null,
+  "id": "U065",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "내레이션 1",
+  "file": "src/screen-story.js",
+  "raw": "9월, 늦여름. 수원시의 해는 아직 느긋하게 지고 있습니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U066",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "내레이션 2",
+  "file": "src/screen-story.js",
+  "raw": "겨울이 가까워질수록 해는 조금씩, 하지만 분명하게 일찍 저물어요.",
+  "names": [],
+  "ctx": null,
+  "id": "U067",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "내레이션 3",
+  "file": "src/screen-story.js",
+  "raw": "그 사이, 집으로 돌아가는 길마다 가족의 메시지가 도착하네요.",
+  "names": [],
+  "ctx": null,
+  "id": "U068",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "내레이션 4",
+  "file": "src/screen-story.js",
+  "raw": "대부분 아주 짧은 안부였어요.",
+  "names": [],
+  "ctx": null,
+  "id": "U069",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "내레이션 5 (질문)",
+  "file": "src/screen-story.js",
+  "raw": "오늘은 그 말에 먼저 답장을 보내 볼까요?",
+  "names": [],
+  "ctx": null,
+  "id": "U070",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "휴대폰 화면: 대화방·알림 이름",
+  "file": "src/mapping.js",
+  "raw": "가족",
+  "names": [],
+  "ctx": "sender: '가족'",
+  "id": "U071",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "휴대폰 알림의 시각 자리",
+  "file": "src/screen-story.js",
+  "raw": "지금",
+  "names": [],
+  "ctx": null,
+  "id": "U072",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "휴대폰 화면: 가족이 보낸 말",
+  "file": "src/mapping.js",
+  "raw": "도착하면 연락해",
+  "names": [],
+  "ctx": "prompt: '도착하면 연락해'",
+  "id": "U073",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "휴대폰 화면: 키를 누르면 써지는 내 답장",
+  "file": "src/mapping.js",
+  "raw": "네, 도착하면 연락할게요",
+  "names": [],
+  "ctx": "reply: '네, 도착하면 연락할게요'",
+  "id": "U074",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "휴대폰 입력창 빈칸 글씨 (프롤로그·동지)",
+  "file": "src/screen-story.js",
+  "raw": "메시지 입력",
+  "names": [],
+  "ctx": null,
+  "id": "U075",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "답장을 보낸 뒤 1",
+  "file": "src/screen-story.js",
+  "raw": "보낸 답장은 별이 되어 하늘로 올라갑니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U076",
+  "count": 1
+ },
+ {
+  "page": "3. 프롤로그",
+  "kind": "본문",
+  "where": "답장을 보낸 뒤 2",
+  "file": "src/screen-story.js",
+  "raw": "이제 첫 번째 밤으로 걸어가 볼까요?",
+  "names": [],
+  "ctx": null,
+  "id": "U077",
+  "count": 1
+ },
+ {
+  "page": "4. 하룻밤 · 시작 카드",
+  "kind": "소제목",
+  "where": "날짜 위 작은 글씨",
+  "file": "src/screen-story.js",
+  "raw": "${idx}번째 밤 · ${D.nights.length}개의 밤 중",
+  "names": [
+   "몇 번째",
+   "밤 수"
+  ],
+  "ctx": "`${idx}번째 밤 · ${D.nights.length}개의 밤 중`",
+  "id": "U078",
+  "count": 1
+ },
+ {
+  "page": "4. 하룻밤 · 시작 카드",
+  "kind": "본문",
+  "where": "내레이션 1",
+  "file": "src/screen-story.js",
+  "raw": "오늘도 하루를 마치고, 집으로 가는 길입니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U079",
+  "count": 1
+ },
+ {
+  "page": "4. 하룻밤 · 시작 카드",
+  "kind": "본문",
+  "where": "내레이션 2 (첫 메시지가 해 지기 전)",
+  "file": "src/screen-story.js",
+  "raw": "주머니 속 휴대폰은 아직 조용해요.",
+  "names": [],
+  "ctx": null,
+  "id": "U080",
+  "count": 1
+ },
+ {
+  "page": "4. 하룻밤 · 시작 카드",
+  "kind": "본문",
+  "where": "내레이션 2 (첫 메시지가 해 진 뒤)",
+  "file": "src/screen-story.js",
+  "raw": "천천히 걸어가 볼까요?",
+  "names": [],
+  "ctx": null,
+  "id": "U081",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "버튼",
+  "where": "메시지에서 멈췄을 때 ①",
+  "file": "src/screen-night.js",
+  "raw": "답장 보내기",
+  "names": [],
+  "ctx": "labels = ['답장 보내기'",
+  "id": "U082",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "버튼",
+  "where": "메시지에서 멈췄을 때 ②",
+  "file": "src/screen-night.js",
+  "raw": "그냥 걷기",
+  "names": [],
+  "ctx": "'그냥 걷기']",
+  "id": "U083",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "답장 말풍선 위 이름",
+  "file": "src/screen-night.js",
+  "raw": "관람자의 답장",
+  "names": [],
+  "ctx": null,
+  "id": "U084",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "아빠에게 보내는 답장",
+  "file": "src/mapping.js",
+  "raw": "지금 가는 중!",
+  "names": [],
+  "ctx": "dad: '지금 가는 중!'",
+  "id": "U085",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "엄마에게 보내는 답장",
+  "file": "src/mapping.js",
+  "raw": "응 엄마 지금 갈게",
+  "names": [],
+  "ctx": "mom: '응 엄마 지금 갈게'",
+  "id": "U086",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "도착할 때 보내는 답장",
+  "file": "src/mapping.js",
+  "raw": "도착했어",
+  "names": [],
+  "ctx": "arrive: '도착했어'",
+  "id": "U087",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "고른 뒤 그날의 사실 (바로 답함)",
+  "file": "src/screen-night.js",
+  "raw": "그날의 나는 바로 답했어요",
+  "names": [],
+  "ctx": null,
+  "id": "U088",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "고른 뒤 그날의 사실 (몇 분 뒤)",
+  "file": "src/screen-night.js",
+  "raw": "그날의 나는 ${Math.round(mn)}분 뒤에 답했어요",
+  "names": [
+   "걸린 분"
+  ],
+  "ctx": null,
+  "id": "U089",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "고른 뒤 그날의 사실 (답함)",
+  "file": "src/screen-night.js",
+  "raw": "그날의 나는 답했어요",
+  "names": [],
+  "ctx": null,
+  "id": "U090",
+  "count": 1
+ },
+ {
+  "page": "5. 하룻밤 · 걷기",
+  "kind": "본문",
+  "where": "고른 뒤 그날의 사실 (답하지 않음)",
+  "file": "src/screen-night.js",
+  "raw": "그날의 나는 답하지 않았어요",
+  "names": [],
+  "ctx": null,
+  "id": "U091",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "소제목",
+  "where": "본문 위 작은 글씨 (데스크톱·휴대폰 2곳)",
+  "file": "src/screen-story.js",
+  "raw": "${korMD(N.night)}의 기록",
+  "names": [
+   "날짜"
+  ],
+  "ctx": null,
+  "id": "U092",
+  "count": 2
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 1",
+  "file": "src/screen-story.js",
+  "raw": "오늘 휴대폰은 ${ms.length}번 울렸어요. ${who}.",
+  "names": [
+   "메시지 수",
+   "엄마·아빠 횟수"
+  ],
+  "ctx": null,
+  "id": "U093",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 1의 엄마 횟수",
+  "file": "src/screen-story.js",
+  "raw": "엄마 ${mom}번",
+  "names": [
+   "엄마 수"
+  ],
+  "ctx": null,
+  "id": "U094",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 1의 아빠 횟수",
+  "file": "src/screen-story.js",
+  "raw": "아빠 ${dad}번",
+  "names": [
+   "아빠 수"
+  ],
+  "ctx": null,
+  "id": "U095",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 2 (해 진 뒤 메시지가 있을 때)",
+  "file": "src/screen-story.js",
+  "raw": "마지막 메시지는 해가 진 지 ${korDur(lastD)} 뒤에 왔습니다.",
+  "names": [
+   "지난 시간"
+  ],
+  "ctx": null,
+  "id": "U096",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 2 (모두 해 지기 전)",
+  "file": "src/screen-story.js",
+  "raw": "모든 메시지가 해가 지기 전에 왔습니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U097",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 3 (답장이 있을 때)",
+  "file": "src/screen-story.js",
+  "raw": "나는 ${mine.length}번 말했고, 답장까지 평균 ${Math.round(reps.reduce((a, m) => a + m.replyMin, 0) / reps.length)}분이 걸렸어요.",
+  "names": [
+   "내 메시지 수",
+   "평균 분"
+  ],
+  "ctx": null,
+  "id": "U098",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 3 (답장이 없을 때)",
+  "file": "src/screen-story.js",
+  "raw": "나는 ${mine.length}번 말했어요.",
+  "names": [
+   "내 메시지 수"
+  ],
+  "ctx": null,
+  "id": "U099",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 3 (아무 말 없을 때)",
+  "file": "src/screen-story.js",
+  "raw": "이 밤에 나는 아무 말도 남기지 않았어요.",
+  "names": [],
+  "ctx": null,
+  "id": "U100",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "내레이션 4 (답하지 않은 말이 있을 때)",
+  "file": "src/screen-story.js",
+  "raw": "답하지 않은 말 ${unans}개는 속이 빈 별로 남았어요.",
+  "names": [
+   "답 없는 말 수"
+  ],
+  "ctx": null,
+  "id": "U101",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "버튼",
+  "where": "노란 버튼 ①",
+  "file": "src/screen-story.js",
+  "raw": "다른 밤도 걷기",
+  "names": [],
+  "ctx": null,
+  "id": "U102",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "버튼 설명",
+  "where": "① 마우스를 올리면 (1줄)",
+  "file": "src/screen-story.js",
+  "raw": "이 별자리를 하늘에 걸고",
+  "names": [],
+  "ctx": null,
+  "id": "U103",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "버튼 설명",
+  "where": "① 마우스를 올리면 (2줄)",
+  "file": "src/screen-story.js",
+  "raw": "다른 밤을 골라요.",
+  "names": [],
+  "ctx": null,
+  "id": "U104",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "버튼",
+  "where": "버튼 ②",
+  "file": "src/screen-story.js",
+  "raw": "엔딩으로 가기",
+  "names": [],
+  "ctx": null,
+  "id": "U105",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "버튼 설명",
+  "where": "② 마우스를 올리면 (1줄)",
+  "file": "src/screen-story.js",
+  "raw": "이야기를 마무리하고",
+  "names": [],
+  "ctx": null,
+  "id": "U106",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "버튼 설명",
+  "where": "② 마우스를 올리면 (2줄)",
+  "file": "src/screen-story.js",
+  "raw": "내 별을 보낼지 정해요.",
+  "names": [],
+  "ctx": null,
+  "id": "U107",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "제목",
+  "where": "행성계 제목 (데스크톱·휴대폰 2곳)",
+  "file": "src/screen-story.js",
+  "raw": "${m}월 ${d}일의 행성계",
+  "names": [
+   "월",
+   "일"
+  ],
+  "ctx": null,
+  "id": "U108",
+  "count": 2
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "행성 이름 (가운데)",
+  "file": "src/screen-story.js",
+  "raw": "엄마와 아빠 행성",
+  "names": [],
+  "ctx": null,
+  "id": "U109",
+  "count": 1
+ },
+ {
+  "page": "6. 회고 (행성계)",
+  "kind": "본문",
+  "where": "행성 이름 (내 행성)",
+  "file": "src/screen-story.js",
+  "raw": "내 행성",
+  "names": [],
+  "ctx": null,
+  "id": "U110",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "소제목",
+  "where": "본문 위 작은 글씨",
+  "file": "src/screen-story.js",
+  "raw": "EPILOGUE",
+  "names": [],
+  "ctx": null,
+  "id": "U111",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "내레이션 1",
+  "file": "src/screen-story.js",
+  "raw": "가을이 지나는 동안, 해는 눈에 띄게 일찍 저물었어요.",
+  "names": [],
+  "ctx": null,
+  "id": "U112",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "내레이션 2 앞",
+  "file": "src/screen-story.js",
+  "raw": "마지막 기록인 ${korMD(dl.key)}, 해는 ${korTime(dl.sunset)}에 졌어요.",
+  "names": [
+   "마지막 날짜",
+   "마지막날 일몰 시각"
+  ],
+  "ctx": null,
+  "id": "U113",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "내레이션 2 뒤",
+  "file": "src/screen-story.js",
+  "raw": "${korMD(d0.key)}보다 ${korDur((d0.sunset - dl.sunset) * 60)} 일러요.",
+  "names": [
+   "첫 날짜",
+   "당겨진 시간"
+  ],
+  "ctx": null,
+  "id": "U114",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "내레이션 3",
+  "file": "src/screen-story.js",
+  "raw": "${D.nights.length}번의 밤 동안 휴대폰은 ${ms.length}번 울렸어요. 엄마 ${mom}번, 아빠 ${ms.length - mom}번.",
+  "names": [
+   "밤 수",
+   "메시지 수",
+   "엄마 수",
+   "아빠 수"
+  ],
+  "ctx": null,
+  "id": "U115",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "내레이션 4",
+  "file": "src/screen-story.js",
+  "raw": "${m0}월에는 ${pct(a, A.length)}%, ${m1}월에는 ${pct(b, B.length)}%가 해가 진 뒤에 도착했습니다.",
+  "names": [
+   "첫 달",
+   "첫 달 비율",
+   "마지막 달",
+   "마지막 달 비율"
+  ],
+  "ctx": null,
+  "id": "U116",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "내레이션 5",
+  "file": "src/screen-story.js",
+  "raw": "해가 짧아질수록, 걱정은 어둠 속에서 도착했어요.",
+  "names": [],
+  "ctx": null,
+  "id": "U117",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "내레이션 6",
+  "file": "src/screen-story.js",
+  "raw": "내 메시지는 ${mine.length}개. 그중 ${mineFirst}번은 내가 먼저 말을 꺼냈어요.",
+  "names": [
+   "내 메시지 수",
+   "먼저 꺼낸 수"
+  ],
+  "ctx": null,
+  "id": "U118",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "휴대폰 화면: 키를 누르면 써지는 내 메시지",
+  "file": "src/mapping.js",
+  "raw": "집에 도착했어요. 기다려 줘서 고마워요",
+  "names": [],
+  "ctx": "endingReply: '집에 도착했어요. 기다려 줘서 고마워요'",
+  "id": "U119",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "메시지를 보낸 뒤 1",
+  "file": "src/screen-story.js",
+  "raw": "마지막 별은 내가 보낸 별입니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U120",
+  "count": 1
+ },
+ {
+  "page": "7. 동지 (에필로그)",
+  "kind": "본문",
+  "where": "메시지를 보낸 뒤 2",
+  "file": "src/screen-story.js",
+  "raw": "오늘 밤도, 무사히 도착했습니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U121",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "소제목",
+  "where": "본문 위 작은 글씨",
+  "file": "src/screen-story.js",
+  "raw": "MY STAR",
+  "names": [],
+  "ctx": null,
+  "id": "U122",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "본문",
+  "where": "내레이션 1",
+  "file": "src/screen-story.js",
+  "raw": "${D.nights.length}번의 밤, 한 가족의 걱정이 ${D.messages.length}개의 별이 되었습니다.",
+  "names": [
+   "밤 수",
+   "메시지 수"
+  ],
+  "ctx": null,
+  "id": "U123",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "본문",
+  "where": "내레이션 2 (관람자 별이 있을 때)",
+  "file": "src/screen-story.js",
+  "raw": "이 하늘에는 다른 사람들의 “도착했어”도 ${n}개 쌓여 있어요.",
+  "names": [
+   "관람자 별 수"
+  ],
+  "ctx": null,
+  "id": "U124",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "본문",
+  "where": "내레이션 2 (관람자 별이 없을 때)",
+  "file": "src/screen-story.js",
+  "raw": "이 하늘에는 이제 다른 사람들의 “도착했어”가 쌓여 갑니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U125",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "본문",
+  "where": "내레이션 3 (질문)",
+  "file": "src/screen-story.js",
+  "raw": "오늘 돌아가는 길에, 당신도 누군가에게 별을 보내 볼까요?",
+  "names": [],
+  "ctx": null,
+  "id": "U126",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "버튼",
+  "where": "노란 버튼 ①",
+  "file": "src/screen-story.js",
+  "raw": "별 보내기",
+  "names": [],
+  "ctx": "title: '별 보내기'",
+  "id": "U127",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "버튼 설명",
+  "where": "① 마우스를 올리면 (1줄)",
+  "file": "src/screen-story.js",
+  "raw": "누군가에게 “도착했어”를 남겨요.",
+  "names": [],
+  "ctx": null,
+  "id": "U128",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "버튼 설명",
+  "where": "① 마우스를 올리면 (2줄)",
+  "file": "src/screen-story.js",
+  "raw": "별이 되어 또 다른 하늘에 쌓여요.",
+  "names": [],
+  "ctx": null,
+  "id": "U129",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "버튼",
+  "where": "버튼 ②",
+  "file": "src/screen-story.js",
+  "raw": "바라보기만 할게요",
+  "names": [],
+  "ctx": null,
+  "id": "U130",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "버튼 설명",
+  "where": "② 마우스를 올리면 (1줄)",
+  "file": "src/screen-story.js",
+  "raw": "별을 남기지 않고",
+  "names": [],
+  "ctx": null,
+  "id": "U131",
+  "count": 1
+ },
+ {
+  "page": "8. 내 별 (결정)",
+  "kind": "버튼 설명",
+  "where": "② 마우스를 올리면 (2줄)",
+  "file": "src/screen-story.js",
+  "raw": "다른 사람들의 별만 보고 갈게요.",
+  "names": [],
+  "ctx": null,
+  "id": "U132",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "제목",
+  "where": "왼쪽 위 화면 제목",
+  "file": "src/screen-archive.js",
+  "raw": "또 다른 하늘",
+  "names": [],
+  "ctx": null,
+  "id": "U133",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "휴대폰 패널 열기 버튼 (처음 보이는 글씨)",
+  "file": "index.html",
+  "raw": "별 보내기",
+  "names": [],
+  "ctx": "<span id=\"arc-pull-label\">별 보내기</span>",
+  "id": "U134",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "휴대폰 패널 버튼 (열렸을 때)",
+  "file": "src/screen-archive.js",
+  "raw": "접기",
+  "names": [],
+  "ctx": "on ? '접기' :",
+  "id": "U135",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "휴대폰 패널 버튼 (닫혔을 때)",
+  "file": "src/screen-archive.js",
+  "raw": "별 보내기",
+  "names": [],
+  "ctx": ": '별 보내기';",
+  "id": "U136",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "휴대폰 패널: 묻는 쪽 이름",
+  "file": "index.html",
+  "raw": "밤하늘",
+  "names": [],
+  "ctx": "<small class=\"ph-name\">밤하늘</small>",
+  "id": "U137",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "휴대폰 패널 질문 1",
+  "file": "index.html",
+  "raw": "누구에게 보낼까요?",
+  "names": [],
+  "ctx": "<p class=\"ph-bubble\">누구에게 보낼까요?</p>",
+  "id": "U138",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "휴대폰 패널 질문 2",
+  "file": "index.html",
+  "raw": "보통 몇 시에 집에 도착하나요?",
+  "names": [],
+  "ctx": "<p class=\"ph-bubble\">보통 몇 시에 집에 도착하나요?</p>",
+  "id": "U139",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "휴대폰 패널 질문 3",
+  "file": "index.html",
+  "raw": "어떤 말을 보낼까요?",
+  "names": [],
+  "ctx": "<p class=\"ph-bubble\">어떤 말을 보낼까요?</p>",
+  "id": "U140",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "받는 사람 칩 ①",
+  "file": "src/mapping.js",
+  "raw": "엄마",
+  "names": [],
+  "ctx": "{ id: 'mom', label: '엄마'",
+  "id": "U141",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "받는 사람 칩 ②",
+  "file": "src/mapping.js",
+  "raw": "아빠",
+  "names": [],
+  "ctx": "{ id: 'dad', label: '아빠'",
+  "id": "U142",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "받는 사람 칩 ③",
+  "file": "src/mapping.js",
+  "raw": "가족",
+  "names": [],
+  "ctx": "{ id: 'family', label: '가족'",
+  "id": "U143",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "받는 사람 칩 ④",
+  "file": "src/mapping.js",
+  "raw": "친구",
+  "names": [],
+  "ctx": "{ id: 'friend', label: '친구'",
+  "id": "U144",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "받는 사람 칩 ⑤",
+  "file": "src/mapping.js",
+  "raw": "나에게",
+  "names": [],
+  "ctx": "{ id: 'me', label: '나에게'",
+  "id": "U145",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "문장 칩 ①",
+  "file": "src/mapping.js",
+  "raw": "도착했어",
+  "names": [],
+  "ctx": "phrases: ['도착했어',",
+  "id": "U146",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "문장 칩 ②",
+  "file": "src/mapping.js",
+  "raw": "지금 가는 중",
+  "names": [],
+  "ctx": "'지금 가는 중',",
+  "id": "U147",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "문장 칩 ③",
+  "file": "src/mapping.js",
+  "raw": "조심히 와",
+  "names": [],
+  "ctx": "'조심히 와',",
+  "id": "U148",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "문장 칩 ④",
+  "file": "src/mapping.js",
+  "raw": "어디야?",
+  "names": [],
+  "ctx": "'어디야?',",
+  "id": "U149",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "문장 칩 ⑤",
+  "file": "src/mapping.js",
+  "raw": "기다려 줘서 고마워",
+  "names": [],
+  "ctx": "'기다려 줘서 고마워']",
+  "id": "U150",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "체크 상자 이름",
+  "file": "index.html",
+  "raw": "하늘에 남기기",
+  "names": [],
+  "ctx": "> 하늘에 남기기 <small>",
+  "id": "U151",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼 설명",
+  "where": "체크 상자 아래 작은 설명",
+  "file": "index.html",
+  "raw": "끄면 보낸 뒤 사라지고 저장되지 않아요",
+  "names": [],
+  "ctx": "<small>끄면 보낸 뒤 사라지고 저장되지 않아요</small>",
+  "id": "U152",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "입력창 빈칸 글씨",
+  "file": "index.html",
+  "raw": "메시지 입력",
+  "names": [],
+  "ctx": "placeholder=\"메시지 입력\"",
+  "id": "U153",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "전송 버튼",
+  "file": "index.html",
+  "raw": "전송",
+  "names": [],
+  "ctx": "disabled>전송</button>",
+  "id": "U154",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "버튼",
+  "where": "보낸 뒤·바라볼 때 버튼",
+  "file": "index.html",
+  "raw": "마무리하기 →",
+  "names": [],
+  "ctx": "data-arc=\"finish\">마무리하기 →</button>",
+  "id": "U155",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "별이 하나도 없을 때 1",
+  "file": "src/screen-archive.js",
+  "raw": "아직 도착한 별이 없어요",
+  "names": [],
+  "ctx": null,
+  "id": "U156",
+  "count": 2
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "별이 하나도 없을 때 2",
+  "file": "src/screen-archive.js",
+  "raw": "첫 번째 별을 보내 주세요",
+  "names": [],
+  "ctx": null,
+  "id": "U157",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "보내기 전 미리보기 자리 표시",
+  "file": "src/screen-archive.js",
+  "raw": "여기에 떠요",
+  "names": [],
+  "ctx": null,
+  "id": "U158",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "보낸 뒤 1",
+  "file": "src/screen-archive.js",
+  "raw": "당신의 별은 ${sunsetPhrase(fromSunset(st))}에 떴습니다.",
+  "names": [
+   "해 진 뒤 시간"
+  ],
+  "ctx": null,
+  "id": "U159",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "보낸 뒤 2 (하늘에 남길 때)",
+  "file": "src/screen-archive.js",
+  "raw": "지금까지 ${stars.length}개의 별이 도착했어요.",
+  "names": [
+   "별 수"
+  ],
+  "ctx": null,
+  "id": "U160",
+  "count": 1
+ },
+ {
+  "page": "9. 모두의 별",
+  "kind": "본문",
+  "where": "보낸 뒤 2 (남기지 않을 때)",
+  "file": "src/screen-archive.js",
+  "raw": "이 별은 저장하지 않고 사라집니다.",
+  "names": [],
+  "ctx": null,
+  "id": "U161",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "별을 보냈을 때 1",
+  "file": "src/screen-story.js",
+  "raw": "보낸 별은 또 다른 하늘에 남았어요.",
+  "names": [],
+  "ctx": null,
+  "id": "U162",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "별을 보냈을 때 2",
+  "file": "src/screen-story.js",
+  "raw": "오늘 밤에는 당신이 먼저 “도착했어”라고 말해 보세요.",
+  "names": [],
+  "ctx": null,
+  "id": "U163",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "별을 보냈을 때 3",
+  "file": "src/screen-story.js",
+  "raw": "누군가는 그 한마디를 기다리고 있을 테니까요.",
+  "names": [],
+  "ctx": null,
+  "id": "U164",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "바라보기만 했을 때 1",
+  "file": "src/screen-story.js",
+  "raw": "별을 남기지 않아도 괜찮아요.",
+  "names": [],
+  "ctx": null,
+  "id": "U165",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "바라보기만 했을 때 2",
+  "file": "src/screen-story.js",
+  "raw": "당신의 귀갓길에도 누군가의 마음이 함께 걷고 있어요.",
+  "names": [],
+  "ctx": null,
+  "id": "U166",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "바라보기만 했을 때 3",
+  "file": "src/screen-story.js",
+  "raw": "오늘도 무사히 도착하길 바랄게요.",
+  "names": [],
+  "ctx": null,
+  "id": "U167",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "버튼",
+  "where": "노란 버튼",
+  "file": "src/screen-story.js",
+  "raw": "처음으로 돌아가기",
+  "names": [],
+  "ctx": null,
+  "id": "U168",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "아래 출처 1줄",
+  "file": "src/screen-story.js",
+  "raw": "일몰 시각 · NOAA Global Monitoring Laboratory 태양 위치 계산식(General Solar Position Calculations), ${L.name}시(북위 ${L.lat}°, 동경 ${L.lon}°) 기준으로 날마다 계산",
+  "names": [
+   "지역",
+   "위도",
+   "경도"
+  ],
+  "ctx": null,
+  "id": "U169",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "아래 출처 2줄",
+  "file": "src/screen-story.js",
+  "raw": "달의 모양 · 평균 삭망월 ${M.MOON.synodic}일, 기준 신월 2000년 1월 6일 18:14(UTC)로 근사    메시지 · 가족 카카오톡 단톡방 대화 내보내기에서 직접 선별",
+  "names": [
+   "삭망월"
+  ],
+  "ctx": null,
+  "id": "U170",
+  "count": 1
+ },
+ {
+  "page": "10. 마무리",
+  "kind": "본문",
+  "where": "아래 출처 3줄",
+  "file": "src/screen-story.js",
+  "raw": "2026 데이터기반디자인스튜디오 · Final Project",
+  "names": [],
+  "ctx": null,
+  "id": "U171",
+  "count": 1
+ },
+ {
+  "page": "11. 모두의 하늘",
+  "kind": "제목",
+  "where": "왼쪽 위 화면 제목",
+  "file": "src/screen-sky.js",
+  "raw": "하늘 지도",
+  "names": [],
+  "ctx": "S.drawHeader(ctx, '하늘 지도')",
+  "id": "U172",
+  "count": 1
+ },
+ {
+  "page": "11. 모두의 하늘",
+  "kind": "버튼",
+  "where": "보기 전환 ①",
+  "file": "src/screen-sky.js",
+  "raw": "별 지도",
+  "names": [],
+  "ctx": "l: '별 지도'",
+  "id": "U173",
+  "count": 1
+ },
+ {
+  "page": "11. 모두의 하늘",
+  "kind": "버튼",
+  "where": "보기 전환 ②",
+  "file": "src/screen-sky.js",
+  "raw": "행성계",
+  "names": [],
+  "ctx": "l: '행성계'",
+  "id": "U174",
+  "count": 1
+ },
+ {
+  "page": "11. 모두의 하늘",
+  "kind": "버튼",
+  "where": "처음 안내 카드: 오른쪽 버튼 (마지막 카드)",
+  "file": "src/screen-sky.js",
+  "raw": "걸어 보기 →",
+  "names": [],
+  "ctx": "st.last ? '걸어 보기 →'",
+  "id": "U175",
+  "count": 1
+ },
+ {
+  "page": "11. 모두의 하늘",
+  "kind": "버튼",
+  "where": "처음 안내 카드: 오른쪽 버튼 (그 밖)",
+  "file": "src/screen-sky.js",
+  "raw": "다음 →",
+  "names": [],
+  "ctx": ": '다음 →'",
+  "id": "U176",
+  "count": 1
+ },
+ {
+  "page": "11. 모두의 하늘",
+  "kind": "버튼",
+  "where": "처음 안내 카드: 왼쪽 버튼 (마지막 카드)",
+  "file": "src/screen-sky.js",
+  "raw": "둘러보기",
+  "names": [],
+  "ctx": "st.last ? '둘러보기'",
+  "id": "U177",
+  "count": 1
+ },
+ {
+  "page": "11. 모두의 하늘",
+  "kind": "버튼",
+  "where": "처음 안내 카드: 왼쪽 버튼 (그 밖)",
+  "file": "src/screen-sky.js",
+  "raw": "건너뛰기 (Esc)",
+  "names": [],
+  "ctx": ": '건너뛰기 (Esc)'",
+  "id": "U178",
+  "count": 1
+ }
+]

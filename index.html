@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도착하면 연락해</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&display=swap">
+<style>
+  :root { --title: 'Dongle', Pretendard, sans-serif; --bg: #0c0f24; --sub: #9aa3c7; --bright: #f6f1ec; --pink: #ffc4d2; --kakao: #fee500; --ink: #191919; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  body { font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; letter-spacing: -0.03em; color: var(--bright); }
+  canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+  /* ---------- 비네팅·그레인 (mapping.js PALETTE.vignette / grain 값을 main.js 가 넣는다) ---------- */
+  .fx-vignette, .fx-grain { position: fixed; pointer-events: none; }
+  .fx-vignette { inset: 0; background: radial-gradient(ellipse 75% 75% at 50% 45%, rgba(5, 6, 20, 0) 45%, rgba(5, 6, 20, var(--vignette, 0.45)) 100%); }
+  .fx-grain { inset: -192px; mix-blend-mode: overlay; opacity: var(--grain, 0.13); background-size: 192px 192px; animation: grain 0.4s steps(1) infinite; will-change: transform; }
+  @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-61px, 37px); } 50% { transform: translate(43px, -88px); } 75% { transform: translate(-97px, -23px); } }
+
+  /* ---------- 인트로 ----------
+   * 모두 가운데 정렬. 등장 순서: 걷는 소녀(배경) → 제목 → 본문 → 출발하기 → 스크롤 안내
+   * 제목~버튼 영역(.intro__main)은 스크롤 상자: 아래로 내리면 이 작업의 데이터가 한 단계씩 나타난다 */
+  .intro {
+    position: fixed; inset: 0; pointer-events: none; text-align: center;
+    box-sizing: border-box;
+  }
+  .intro[hidden] { display: none; }
+  .intro::before { /* 정보를 읽을 때 배경을 어둡게 */
+    content: ''; position: absolute; inset: 0; background: rgba(6, 8, 28, 0.74); opacity: 0; transition: opacity .6s ease;
+  }
+  .intro.is-reading::before { opacity: 1; }
+  .intro__top { position: absolute; left: 0; right: 0; top: clamp(16px, 2.6vh, 28px); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; opacity: 0.7; }
+  .intro__main {
+    position: absolute; left: 50%; transform: translateX(-50%); top: clamp(44px, 6vh, 64px); bottom: clamp(40px, 5.5vh, 56px);
+    width: min(820px, 92vw); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
+    scrollbar-width: none; scroll-behavior: smooth;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 4%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 4%, #000 95%, transparent 100%);
+  }
+  .intro__main::-webkit-scrollbar { display: none; }
+  /* 첫 화면: 위 = 제목·본문 (소녀 머리 위), 아래 = 버튼 (길 아래). 가운데는 걷는 소녀 */
+  .intro__hero { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 2vh 0 4vh; }
+  .intro__eyebrow { margin: 0 0 12px; font-family: var(--title); font-size: 20px; line-height: 1; font-weight: 700; letter-spacing: 0.14em; color: var(--pink); }
+  .intro__title { margin: 0 0 clamp(22px, 4vh, 44px); line-height: 0; } /* 로고와 소개 문장 사이 */
+  /* 로고(SVG). 글자 = 흰→분홍, 점선 궤적 = 연분홍, 종이비행기 = 분홍→라벤더 */
+  .intro__logo { display: block; margin: 0 auto; height: clamp(140px, 22vh, 240px); width: auto; filter: drop-shadow(0 0 24px rgba(255,170,200,0.32)) drop-shadow(0 2px 10px rgba(6,8,28,0.45)); overflow: visible; }
+  .intro__lead { text-wrap: balance; margin: 10px 0 0; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.6; opacity: 0.92; text-shadow: 0 2px 12px rgba(6,8,28,.6); }
+  .intro__stats { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: #cfe0ff; letter-spacing: 0; }
+  .intro__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px 30px; }
+  .btn-primary {
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 12px;
+    height: 62px; padding: 0 30px 0 28px; border: 0; border-radius: 31px; cursor: pointer;
+    background: var(--kakao); color: var(--ink); font: 700 30px/1 var(--title); letter-spacing: 0; padding-top: 3px;
+    box-shadow: 0 10px 30px rgba(6, 8, 30, 0.45), 0 0 0 rgba(254, 229, 0, 0);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease; /* 살짝 넘쳤다 돌아오는 탄성 */
+  }
+  .btn-primary svg { width: 22px; height: 22px; transition: transform .25s ease; }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 14px 34px rgba(6, 8, 30, 0.5), 0 0 36px rgba(254, 229, 0, 0.45); }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .icon-row { display: flex; gap: 22px; }
+  .icon-btn {
+    pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 9px;
+    border: 0; background: none; padding: 0; cursor: pointer; color: var(--bright);
+    font: 600 14px/1 Pretendard, sans-serif; letter-spacing: -0.02em;
+  }
+  .icon-btn .icon {
+    width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.28);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    transition: background .25s ease, box-shadow .25s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .icon-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-btn .label { opacity: 0.88; }
+  .icon-btn:hover .icon { background: rgba(255, 255, 255, 0.2); box-shadow: 0 0 26px rgba(255, 190, 210, 0.5); transform: translateY(-3px) scale(1.1); }
+  .btn-primary:focus-visible, .icon-btn:focus-visible .icon { outline: 2px solid var(--pink); outline-offset: 3px; }
+  .icon-btn:focus-visible { outline: none; }
+
+  .intro__hint { position: absolute; left: 0; right: 0; bottom: clamp(14px, 2.2vh, 24px); font-size: 13px; opacity: 0.62; }
+  .intro__hint b { font-weight: 700; color: #ffd6e0; }
+  .intro__cue { display: inline-block; animation: cue 2.2s ease-in-out infinite; }
+  @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+  /* 등장 · 퇴장: --d = 언제, --dur = 얼마나 천천히 */
+  .intro .reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--dur, 1s) ease var(--d, 0s), transform var(--dur, 1s) cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+  .intro .reveal--title { transform: translateY(26px) scale(0.98); }
+  .intro.is-in .reveal { opacity: 1; transform: none; }
+  .intro.is-leaving { opacity: 0; transition: opacity .4s ease; }
+
+  /* ---------- 소리 켜고 끄기 (M) ---------- */
+  .sound-btn {
+    position: fixed; left: 78px; bottom: 25px; width: 30px; height: 30px; padding: 0; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; color: var(--bright);
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .sound-btn[hidden] { display: none; }
+  .sound-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sound-btn .off { display: none; }
+  .sound-btn.is-muted .on { display: none; }
+  .sound-btn.is-muted .off { display: inline; }
+  .sound-btn.is-muted { opacity: 0.6; }
+  .sound-btn { transition: background .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .sound-btn:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.12); }
+  .sound-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+  /* ---------- 아카이브 (모두의 별) ---------- */
+  .archive { position: fixed; inset: 0; pointer-events: none; }
+  .archive[hidden], .archive [hidden] { display: none !important; }
+  /* 입력: 휴대폰 채팅방 그대로 (상태 바 · 방 이름 · 말풍선 · 입력 줄 · 홈 막대) */
+  .arc-card {
+    pointer-events: auto; position: relative; width: 400px; box-sizing: border-box;
+    height: var(--ph); display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 48px; border: 10px solid #0b0c18; outline: 1.5px solid rgba(255,255,255,0.16); outline-offset: -1px;
+    background: #b5c8d9; color: #191919;
+    box-shadow: 0 24px 60px rgba(4, 5, 20, 0.55), 0 0 40px rgba(180, 200, 255, 0.18);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .arc-card.is-away { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  /* 휴대폰 받침: 화면 아래 가운데. 접힘 = 휴대폰 윗부분(상태 바·방 이름)만 살짝, 펼침 = 위로 밀려 올라옴 */
+  .arc-dock {
+    --ph: min(800px, calc(100vh - 120px)); --peek: 104px;
+    position: absolute; left: 50%; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    transform: translate(-50%, calc(var(--ph) - var(--peek) + 18px)); transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .4s ease;
+  }
+  .arc-dock.is-open { transform: translate(-50%, 0); }
+  .arc-dock.is-hidden { transform: translate(-50%, calc(var(--ph) + 80px)); opacity: 0; }
+  .arc-dock:has(.arc-card.is-away) { transform: translate(-50%, calc(var(--ph) + 80px)); opacity: 0; pointer-events: none; }
+  .arc-dock:has(.arc-card.is-away) .arc-pull { pointer-events: none; }
+  .arc-dock:not(.is-open) .arc-card { cursor: pointer; }
+  .arc-dock:not(.is-open) .arc-card > :not(.ph-status):not(.ph-head) { pointer-events: none; }
+  .arc-pull {
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px 0 14px; border-radius: 20px; cursor: pointer;
+    border: 0; background: var(--kakao); color: var(--ink); font: 700 24px/1 var(--title); letter-spacing: 0;
+    box-shadow: 0 8px 24px rgba(6, 8, 30, 0.45), 0 0 24px rgba(254, 229, 0, 0.35);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .arc-pull:hover { transform: translateY(-2px) scale(1.04); }
+  .arc-pull:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+  .arc-pull__ico { display: inline-block; font-size: 18px; line-height: 1; margin-top: 5px; transition: transform .5s ease; }
+  .arc-dock.is-open .arc-pull { background: rgba(255,255,255,0.16); color: #fff; box-shadow: 0 8px 24px rgba(6, 8, 30, 0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .arc-dock.is-open .arc-pull__ico { transform: rotate(180deg); margin-top: -4px; }
+  .ph-status { flex: none; position: relative; display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 22px 0 28px; font: 700 14px/1 Pretendard, sans-serif; }
+  .ph-island { position: absolute; left: 50%; top: 9px; width: 92px; height: 26px; margin-left: -46px; border-radius: 13px; background: #0b0c18; }
+  .ph-icons { display: flex; gap: 5px; align-items: center; }
+  .ph-icons svg { height: 11px; fill: currentColor; }
+  .ph-head { flex: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; font: 700 17px/1 Pretendard, sans-serif; letter-spacing: -0.02em; }
+  .ph-head b { flex: 1; }
+  .ph-back { font-size: 30px; font-weight: 300; line-height: 1; margin-top: -4px; }
+  .ph-menu { font-size: 18px; opacity: .8; }
+  .ph-chat { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 10px; scrollbar-width: none; }
+  .ph-chat::-webkit-scrollbar { display: none; }
+  .ph-date { width: fit-content; margin: 2px auto 12px; padding: 5px 12px; border-radius: 12px; background: rgba(0,0,0,0.13); color: #fff; font-size: 12px; font-weight: 500; }
+  .ph-msg { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 12px; }
+  .ph-msg > div { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ph-ava { flex: none; width: 36px; height: 36px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-size: 16px; color: #fff3c4; background: linear-gradient(160deg, #3a3f8f, #141838); }
+  .ph-msg + .ph-msg .ph-ava { visibility: hidden; height: 0; }
+  .ph-name { font-size: 12px; color: #4a5565; margin-bottom: -1px; }
+  .ph-bubble { margin: 0; max-width: 100%; box-sizing: border-box; padding: 10px 13px; border-radius: 4px 16px 16px 16px; background: #fff; font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -0.02em; color: #191919; }
+  .ph-time { width: 100%; padding: 12px 14px 8px; }
+  .arc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .arc-card .chip { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid rgba(25,25,25,0.12); background: rgba(255,255,255,0.72); color: #191919; font-size: 14px; }
+  .arc-card .chip:hover { background: #fff; }
+  .arc-card .chip[aria-pressed="true"] { background: var(--kakao); border-color: #e6cf00; color: var(--ink); }
+  .arc-card .chip .dot { box-shadow: none; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 17px; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.06); color: var(--bright);
+    font: 600 14px/1 Pretendard, sans-serif; letter-spacing: -0.02em; transition: background .2s ease, border-color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .chip:hover { transform: scale(1.06); }
+  .chip:active { transform: scale(0.96); }
+  .chip[aria-pressed="true"] { background: var(--kakao); border-color: var(--kakao); color: var(--ink); }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+  .arc-time { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .arc-time output { font-family: var(--title); font-size: 46px; line-height: 0.8; font-weight: 700; color: #191919; }
+  .arc-time span { font-size: 12px; font-weight: 600; color: #d4507a; }
+  .arc-range { width: 100%; margin: 6px 0 0; accent-color: #d4507a; }
+  .arc-keep { flex: none; display: flex; align-items: center; gap: 6px; padding: 7px 14px; background: rgba(255,255,255,0.35); font-size: 12px; font-weight: 600; color: #191919; cursor: pointer; }
+  .arc-keep input { accent-color: #d4507a; width: 14px; height: 14px; margin: 0; }
+  .arc-keep small { font-weight: 400; color: #4a5565; }
+  .arc-input { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 10px 6px; background: #fff; }
+  .ph-plus { flex: none; width: 28px; text-align: center; font-size: 24px; font-weight: 300; color: #8a8f98; }
+  .arc-field { flex: 1; min-width: 0; display: flex; align-items: center; height: 38px; padding: 0 12px; border-radius: 19px; background: #f2f3f5; }
+  .arc-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 500 15px/1 Pretendard, sans-serif; letter-spacing: -0.02em; color: var(--ink); }
+  .arc-field small { flex: none; margin-left: 6px; font-size: 11px; color: rgba(25, 25, 25, 0.4); }
+  .arc-send { flex: none; height: 34px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer; background: #ececec; color: #b0b0b0; font: 700 22px/1 var(--title); transition: background .2s ease, color .2s ease; }
+  .arc-send:not(:disabled) { background: var(--kakao); color: var(--ink); }
+  .arc-send:disabled { cursor: default; }
+  .ph-home { flex: none; display: block; height: 22px; background: #fff; position: relative; }
+  .ph-home::after { content: ''; position: absolute; left: 50%; top: 9px; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: #191919; }
+  .arc-bar { pointer-events: auto; position: absolute; left: 124px; bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .arc-btn {
+    height: 44px; padding: 0 18px; border-radius: 22px; cursor: pointer; font: 700 15px/1 Pretendard, sans-serif; letter-spacing: -0.03em;
+    border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(12, 15, 42, 0.7); color: var(--bright);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .arc-btn { transition: background .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .arc-btn:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px) scale(1.04); }
+  .arc-btn.is-main { background: var(--kakao); border-color: var(--kakao); color: var(--ink); }
+  .chip:focus-visible, .arc-btn:focus-visible, .arc-send:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  @media (max-width: 760px) {
+    .arc-card { width: min(400px, calc(100vw - 24px)); }
+    .arc-dock { --peek: 0px; bottom: 14px; --ph: min(720px, calc(100vh - 100px)); } /* 휴대폰: 접으면 [별 보내기]만 맨 아래에 */
+    .arc-bar { left: 16px; right: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .fx-grain { animation: none; } .btn-primary, .icon-btn .icon, .chip, .arc-btn, .sound-btn { transition: none !important; transform: none !important; } }
+
+  /* 인트로: 이 작업의 데이터 — 스크롤하면 한 단계씩 나타난다 */
+  .intro__about { padding: 6vh 0 10vh; }
+  .about-step { text-shadow: 0 2px 14px rgba(6,8,28,.85); min-height: 52vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 4vh 0; box-sizing: border-box;
+    opacity: 0; transform: translateY(30px); filter: blur(4px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+  .about-step.is-shown { opacity: 1; transform: none; filter: none; }
+  .about-step .no { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: var(--pink); margin-bottom: 14px; }
+  .about-step h2 { margin: 0; font-family: var(--title); font-size: clamp(26px, 2.6vw, 40px); line-height: 1.15; color: #fff; }
+  .about-step h3 { margin: 0; font-family: var(--title); font-size: clamp(34px, 3.2vw, 48px); line-height: 1.1; font-weight: 700; color: #fff; letter-spacing: 0.01em; } /* 제목과 같은 글꼴 */
+  .about-step p { margin: 16px auto 0; max-width: 680px; font-size: 18.5px; line-height: 1.7; color: rgba(246, 241, 236, 0.82); }
+  .about-step p b { color: #fff; }
+  .about-step .figs { display: flex; justify-content: center; gap: 34px; margin-top: 22px; }
+  .about-step .figs div { display: flex; flex-direction: column; gap: 4px; }
+  .about-step .figs strong { font-family: var(--title); font-size: clamp(42px, 3.8vw, 58px); line-height: 0.9; font-weight: 700; color: #fff; letter-spacing: 0; } /* 숫자 = Dongle (같은 px 에서 작아 보여 크게) */
+  .about-step .figs span { font-size: 15.5px; opacity: 0.72; }
+  .about-step .map { display: grid; grid-template-columns: auto auto; gap: 10px 22px; margin-top: 20px; font-size: 18px; text-align: left; }
+  .about-step .map span:nth-child(odd) { text-align: right; opacity: 0.66; }
+  .about-step .map span:nth-child(even) { color: #fff; font-weight: 600; }
+
+  @media (max-width: 760px) {
+    .intro__hint { display: none; }
+    .intro__actions { gap: 22px; }
+    .icon-row { gap: 16px; }
+    .about-step p { font-size: 16px; } .about-step .map { font-size: 15.5px; gap: 8px 14px; } .about-step .figs span { font-size: 13.5px; } /* 휴대폰: 한 단계 작게 */
+  }
+</style>
+</head>
+<body>
+<canvas id="cv" tabindex="0" aria-label="도착하면 연락해 인터랙티브 데이터 시각화"></canvas>
+<!-- 비네팅·필름 그레인: 캔버스에서 매 프레임 합성하면 무거워서 화면 위 레이어로 (브라우저가 GPU로 합친다) -->
+<div class="fx-vignette" aria-hidden="true"></div>
+<div class="fx-grain" aria-hidden="true"></div>
+
+<div id="intro" class="intro" hidden>
+  <div class="intro__top reveal" style="--d:.3s">Data-Driven Design Studio · 2026 Final Project</div>
+
+  <div class="intro__main" id="intro-main">
+    <section class="intro__hero">
+      <div>
+        <h1 class="intro__title reveal reveal--title" style="--d:2.7s;--dur:2.2s"><svg class="intro__logo" role="img" aria-label="도착하면 연락해" viewBox="4 3 434 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M237.443 16.818L310.924 5.4573L258.05 29.6556L237.443 16.818Z" fill="url(#paint0_linear_11_759)"/>
+<path d="M310.924 5.45728L291.062 53.3717L266.247 34.8019L310.924 5.45728Z" fill="url(#paint1_linear_11_759)"/>
+<path d="M258.05 29.6555L259.455 50.983L266.246 34.8019L310.924 5.45729L258.05 29.6555Z" fill="#fff6f8"/>
+<path d="M259.455 50.9831L275.903 42.0279L266.247 34.802L259.455 50.9831Z" fill="#ff8fab"/>
+<path d="M93.76 286.995C91.7005 286.995 89.6526 286.919 87.6192 286.771M256.259 57.9953C256.259 57.9953 254.923 59.9515 252.293 63.0639M75.4691 285.015C71.4432 284.143 67.5029 283 63.6733 281.617M52.4162 276.719C48.7442 274.837 45.2152 272.739 41.8558 270.458M32.1424 262.951C29.0171 260.211 26.1078 257.31 23.4457 254.288M15.9912 244.533C13.6884 241.017 11.7159 237.407 10.1137 233.755M6.32119 222.09C5.45791 217.985 5.10588 213.895 5.32003 209.891M7.8229 197.922C9.23703 194.216 11.2576 190.665 13.9374 187.337M22.84 178.923C25.9117 176.67 29.4192 174.592 33.3879 172.722M44.846 168.327C46.7628 167.735 48.7569 167.181 50.8299 166.667C52.8488 166.315 54.8009 166.007 56.6879 165.741M68.1042 164.586C72.3955 164.345 76.2471 164.376 79.6877 164.643M90.9877 166.773C95.3412 168.238 98.4939 170.317 100.611 172.808M104.023 183.53C103.814 187.065 102.59 190.799 100.573 194.462M93.644 203.686C91.0296 206.382 88.022 208.875 84.7385 211.023M74.429 216.198C70.7914 217.508 66.9989 218.35 63.162 218.59M51.7213 217.395C48.1938 216.389 44.7221 214.754 41.3934 212.383M33.0664 204.426C31.9 202.979 30.7665 201.408 29.6709 199.707C28.5538 197.972 27.528 196.247 26.5908 194.535M21.7203 183.581C20.3646 179.61 19.485 175.72 19.045 171.925M19.1146 159.958C19.6393 155.956 20.6657 152.093 22.143 148.386M27.8192 137.844C30.0371 134.621 32.6204 131.559 35.5248 128.678M44.6696 120.939C47.8315 118.643 51.224 116.51 54.8138 114.551M65.6499 109.416C69.2899 107.927 73.071 106.599 76.9671 105.442M88.6141 102.565C92.4929 101.792 96.4518 101.182 100.468 100.743M112.431 99.9548C116.401 99.8636 120.405 99.9405 124.421 100.193M136.349 101.466C138.322 101.765 140.293 102.108 142.26 102.495C144.414 102.92 146.539 103.282 148.635 103.584M161.501 104.733C165.949 104.882 170.251 104.764 174.403 104.418M187.197 102.57C191.548 101.67 195.705 100.527 199.662 99.1957M211.635 94.3686C215.683 92.4572 219.465 90.377 222.979 88.2114M233.597 80.8616C237.321 77.985 240.598 75.1192 243.42 72.4381" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke="#ffc4d2" stroke-opacity="0.75" stroke-dasharray="0"/>
+<path d="M372.572 149.849C374.622 150.292 376.64 150.818 378.624 151.422M188 318.73C188 318.73 189.531 317.277 192.407 315.061M390.247 156.011C394.018 157.856 397.618 159.981 401.026 162.337M410.769 170.167C413.859 173.033 416.717 176.092 419.317 179.29M426.487 189.527C428.669 193.184 430.527 196.935 432.028 200.715M435.559 212.711C436.362 216.941 436.673 221.117 436.447 225.145M433.87 237.336C432.368 241.175 430.206 244.734 427.328 247.899M417.504 255.565C414.137 257.425 410.29 258.972 405.933 260.149M393.619 262.322C391.604 262.515 389.51 262.646 387.336 262.712C385.208 262.627 383.169 262.507 381.219 262.353M369.358 260.84C364.862 260.004 361.036 258.935 357.82 257.683M347.677 251.432C344.461 248.119 343.296 244.36 343.697 240.544M348.688 229.808C351.066 226.919 354.164 224.233 357.726 221.956M368.574 216.851C372.384 215.626 376.38 214.893 380.371 214.803M392.177 216.632C395.799 217.928 399.241 219.952 402.337 222.839M409.526 232.432C410.415 234.12 411.234 235.945 411.975 237.916C412.714 239.884 413.352 241.818 413.893 243.716M416.085 255.734C416.403 260.012 416.18 264.069 415.473 267.896M411.585 279.423C409.749 283.044 407.409 286.38 404.635 289.421M395.432 297.403C392.175 299.659 388.612 301.656 384.797 303.384M373.336 307.562C369.507 308.656 365.516 309.525 361.403 310.16M349.247 311.344C345.237 311.515 341.156 311.478 337.036 311.229M324.901 309.89C320.915 309.251 316.923 308.412 312.955 307.369M301.314 303.684C299.411 302.975 297.521 302.217 295.646 301.408C293.851 300.634 292.068 299.919 290.299 299.262M279.311 295.842C275.464 294.876 271.696 294.17 268.015 293.691M256.526 292.895C252.567 292.861 248.732 293.075 245.035 293.49M233.7 295.443C229.816 296.346 226.131 297.447 222.664 298.672M212.035 303.077C208.251 304.882 204.858 306.761 201.897 308.566" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke="#ffc4d2" stroke-opacity="0.75" stroke-dasharray="0"/>
+<path d="M346.363 93.4752C342.466 93.4752 339.264 92.2224 336.758 89.7168C334.253 87.2112 333 84.0096 333 80.112V54.2208C333 50.3232 334.253 47.1912 336.758 44.8248C339.264 42.4584 342.466 41.2752 346.363 41.2752H373.09C376.987 41.2752 380.119 42.4584 382.486 44.8248C384.991 47.1912 386.244 50.3232 386.244 54.2208V80.112C386.244 84.0096 384.991 87.2112 382.486 89.7168C380.119 92.2224 376.987 93.4752 373.09 93.4752H346.363ZM425.916 101.201C425.916 103.846 425.081 106.003 423.41 107.674C421.879 109.344 419.791 110.179 417.146 110.179C414.919 110.179 412.901 109.344 411.091 107.674C409.421 106.003 408.586 103.846 408.586 101.201V94.1016C408.586 92.5704 408.029 91.4568 406.915 90.7608C405.941 90.0648 404.897 89.7168 403.783 89.7168H398.772C396.127 89.7168 393.97 89.0208 392.299 87.6288C390.768 86.2368 390.002 84.4272 390.002 82.2C390.002 79.8336 390.629 77.9544 391.882 76.5624C393.274 75.1704 395.57 74.4744 398.772 74.4744H403.783C406.985 74.4744 408.586 73.0128 408.586 70.0896V65.9136C408.586 63.9648 408.168 62.712 407.333 62.1552C406.498 61.4592 405.314 61.1112 403.783 61.1112H398.772C396.127 61.1112 393.97 60.4152 392.299 59.0232C390.768 57.492 390.002 55.6128 390.002 53.3856C390.002 51.0192 390.629 49.14 391.882 47.748C393.274 46.356 395.57 45.66 398.772 45.66H403.783C404.897 45.66 405.941 45.312 406.915 44.616C408.029 43.7808 408.586 42.5976 408.586 41.0664V38.5608C408.586 37.8648 408.725 36.8904 409.003 35.6376C409.421 34.2456 410.256 32.9928 411.509 31.8792C412.762 30.6264 414.641 30 417.146 30C419.93 30 422.088 30.7656 423.619 32.2968C425.15 33.828 425.916 35.916 425.916 38.5608V101.201ZM368.496 121.454C368.496 118.949 369.331 116.861 371.002 115.19C372.672 113.52 374.83 112.685 377.474 112.685C379.841 112.685 381.859 113.52 383.53 115.19C385.339 116.861 386.244 118.949 386.244 121.454V134.818C386.244 136.766 386.801 138.576 387.914 140.246C389.167 142.056 391.186 142.961 393.97 142.961H416.102C418.608 142.961 420.696 143.726 422.366 145.258C424.037 146.789 424.872 148.738 424.872 151.104C424.872 153.749 424.037 155.837 422.366 157.368C420.696 158.899 418.608 159.665 416.102 159.665H381.859C378.24 159.665 375.108 158.482 372.463 156.115C369.818 153.888 368.496 150.756 368.496 146.719V121.454ZM350.33 70.2984C350.33 72.108 350.539 73.6392 350.957 74.892C351.514 76.0056 352.766 76.5624 354.715 76.5624H363.485C365.712 76.5624 367.104 76.0056 367.661 74.892C368.357 73.6392 368.705 72.108 368.705 70.2984V63.408C368.705 61.8768 368.357 60.5544 367.661 59.4408C367.104 58.3272 365.642 57.7704 363.276 57.7704H355.342C353.393 57.7704 352.07 58.3968 351.374 59.6496C350.678 60.7632 350.33 62.016 350.33 63.408V70.2984Z" fill="url(#logoInk)"/>
+<path d="M222.517 109.892C222.517 108.222 222.726 106.551 223.143 104.881C223.561 103.071 224.048 101.679 224.605 100.705H223.352C220.846 100.705 218.828 99.9392 217.297 98.408C215.766 96.7376 215 94.6496 215 92.144C215 89.4992 215.766 87.4808 217.297 86.0888C218.828 84.5576 220.846 83.792 223.352 83.792H236.298C236.994 83.792 237.69 83.5136 238.386 82.9568C239.221 82.4 239.638 81.4256 239.638 80.0336V73.7696C239.638 71.264 240.474 69.176 242.144 67.5056C243.814 65.8352 245.833 65 248.199 65C250.844 65 253.002 65.8352 254.672 67.5056C256.342 69.176 257.178 71.264 257.178 73.7696V79.8248C257.178 81.356 257.595 82.4 258.43 82.9568C259.266 83.5136 259.962 83.792 260.518 83.792H273.255C275.761 83.792 277.779 84.5576 279.31 86.0888C280.981 87.4808 281.816 89.4992 281.816 92.144C281.816 94.6496 280.981 96.7376 279.31 98.408C277.779 99.9392 275.761 100.705 273.255 100.705H271.794C272.49 101.679 273.046 103.002 273.464 104.672C274.021 106.203 274.299 107.943 274.299 109.892C274.299 116.991 271.724 122.907 266.574 127.64C261.562 132.234 255.438 134.53 248.199 134.53C243.606 134.53 239.36 133.486 235.462 131.398C231.565 129.171 228.433 126.248 226.066 122.629C223.7 118.87 222.517 114.625 222.517 109.892ZM291.838 84.0008C291.838 81.2168 292.674 79.0592 294.344 77.528C296.014 75.9968 298.172 75.2312 300.817 75.2312C303.462 75.2312 305.341 75.8576 306.454 77.1104C307.707 78.3632 308.542 79.6856 308.96 81.0776C309.378 82.3304 309.586 83.3048 309.586 84.0008V94.4408C309.586 98.1992 311.326 100.078 314.806 100.078H320.235C323.437 100.078 325.664 100.914 326.917 102.584C328.17 104.254 328.796 106.134 328.796 108.222C328.796 110.588 328.03 112.606 326.499 114.277C324.968 115.808 322.88 116.574 320.235 116.574H314.806C311.326 116.574 309.586 118.105 309.586 121.167V139.333C309.586 141.978 308.682 144.135 306.872 145.806C305.202 147.476 303.183 148.311 300.817 148.311C298.172 148.311 296.014 147.476 294.344 145.806C292.674 144.135 291.838 141.978 291.838 139.333V84.0008ZM238.594 109.683C238.594 112.328 239.569 114.555 241.518 116.365C243.606 118.035 245.833 118.87 248.199 118.87C250.844 118.87 253.141 118.035 255.09 116.365C257.038 114.555 258.013 112.328 258.013 109.683C258.013 106.621 257.038 104.324 255.09 102.793C253.141 101.122 250.844 100.287 248.199 100.287C245.833 100.287 243.606 101.122 241.518 102.793C239.569 104.324 238.594 106.621 238.594 109.683Z" fill="url(#logoInk)"/>
+<path d="M153.595 37.9904C151.925 37.9904 151.298 38.9648 151.716 40.9136C152.273 42.3056 153.874 43.9064 156.518 45.716C159.302 47.5256 162.226 49.2656 165.288 50.936C168.49 52.4672 170.717 53.6504 171.97 54.4856C173.64 55.5992 174.684 57.4088 175.102 59.9144C175.658 62.42 175.171 64.6472 173.64 66.596C172.248 68.2664 170.438 69.38 168.211 69.9368C166.123 70.3544 163.896 69.8672 161.53 68.4752L149.628 59.0792C147.401 57.4088 145.522 56.5736 143.99 56.5736C142.459 56.5736 140.65 57.3392 138.562 58.8704L126.242 68.8928C124.154 70.2848 121.858 70.9112 119.352 70.772C116.986 70.6328 114.967 69.6584 113.297 67.8488C111.766 65.9 111 63.812 111 61.5848C111.139 59.2184 112.183 57.3392 114.132 55.9472C116.081 54.6944 118.517 53.2328 121.44 51.5624C124.502 49.7528 127.356 47.9432 130.001 46.1336C132.646 44.1848 134.177 42.4448 134.594 40.9136C134.734 40.2176 134.664 39.5912 134.386 39.0344C134.107 38.3384 133.55 37.9904 132.715 37.9904H121.231C118.447 37.9904 116.22 37.364 114.55 36.1112C112.879 34.7192 112.044 32.7008 112.044 30.056C112.044 27.5504 112.949 25.6016 114.758 24.2096C116.568 22.8176 118.726 22.1216 121.231 22.1216H131.671C133.063 22.1216 133.898 21.704 134.177 20.8688C134.455 19.8944 134.594 19.1288 134.594 18.572V13.352C134.594 10.9856 135.43 9.0368 137.1 7.50561C138.91 5.8352 140.998 5 143.364 5C145.87 5 147.958 5.8352 149.628 7.50561C151.438 9.0368 152.342 10.9856 152.342 13.352V18.3632C152.342 19.1984 152.482 20.0336 152.76 20.8688C153.178 21.704 154.082 22.1216 155.474 22.1216H165.706C168.35 22.1216 170.438 22.8176 171.97 24.2096C173.64 25.6016 174.475 27.5504 174.475 30.056C174.475 32.7008 173.64 34.7192 171.97 36.1112C170.438 37.364 168.35 37.9904 165.706 37.9904H153.595ZM184.706 22.3304C184.706 19.5464 185.542 17.3888 187.212 15.8576C188.882 14.3264 191.04 13.5608 193.685 13.5608C196.33 13.5608 198.209 14.1872 199.322 15.44C200.575 16.6928 201.41 18.0152 201.828 19.4072C202.246 20.66 202.454 21.6344 202.454 22.3304V32.7704C202.454 36.5288 204.194 38.408 207.674 38.408H213.103C216.305 38.408 218.532 39.2432 219.785 40.9136C221.038 42.584 221.664 44.4632 221.664 46.5512C221.664 48.9176 220.898 50.936 219.367 52.6064C217.836 54.1376 215.748 54.9032 213.103 54.9032H207.674C204.194 54.9032 202.454 56.4344 202.454 59.4968V77.6624C202.454 80.3072 201.55 82.4648 199.74 84.1352C198.07 85.8056 196.051 86.6408 193.685 86.6408C191.04 86.6408 188.882 85.8056 187.212 84.1352C185.542 82.4648 184.706 80.3072 184.706 77.6624V22.3304ZM196.608 132.786C196.608 135.291 195.773 137.31 194.102 138.841C192.432 140.511 190.344 141.346 187.838 141.346C185.333 141.346 183.245 140.511 181.574 138.841C180.043 137.31 179.278 135.291 179.278 132.786V117.126C179.278 114.481 178.582 112.323 177.19 110.653C175.937 109.122 173.988 108.356 171.343 108.356H150.254C147.61 108.356 145.452 107.59 143.782 106.059C142.25 104.667 141.485 102.649 141.485 100.004C141.485 97.4984 142.25 95.5496 143.782 94.1576C145.452 92.6264 147.61 91.8608 150.254 91.8608H183.662C187.282 91.8608 190.344 92.9744 192.85 95.2016C195.355 97.2896 196.608 100.491 196.608 104.806V132.786Z" fill="url(#logoInk)"/>
+<path d="M87.3536 126.014C87.3536 129.494 89.1632 131.234 92.7824 131.234H107.398C110.322 131.234 112.479 132.138 113.871 133.948C115.402 135.618 116.168 137.428 116.168 139.377C116.168 141.604 115.333 143.553 113.662 145.223C112.131 146.894 110.043 147.729 107.398 147.729H49.5608C47.0552 147.729 44.9672 146.894 43.2968 145.223C41.7656 143.553 41 141.604 41 139.377C41 137.428 41.696 135.618 43.088 133.948C44.48 132.138 46.6376 131.234 49.5608 131.234H64.3856C68.0048 131.234 69.8144 129.563 69.8144 126.222V122.046C69.8144 118.845 70.8584 116.548 72.9464 115.156H63.968C60.0704 115.156 56.8688 113.903 54.3632 111.398C51.8576 108.892 50.6048 105.69 50.6048 101.793V77.1544C50.6048 73.1176 51.8576 69.916 54.3632 67.5496C56.8688 65.1832 60.0704 64 63.968 64H97.5848C100.09 64 102.178 64.7656 103.849 66.2968C105.519 67.828 106.354 69.916 106.354 72.5608C106.354 75.0664 105.519 77.0848 103.849 78.616C102.178 80.008 100.09 80.704 97.5848 80.704H75.6608C73.1552 80.704 71.276 81.4 70.0232 82.792C68.9096 84.184 68.3528 85.8544 68.3528 87.8032V90.3088C68.3528 95.5984 70.6496 98.2432 75.2432 98.2432H98.42C100.926 98.2432 103.014 99.0088 104.684 100.54C106.354 101.932 107.19 103.95 107.19 106.595C107.19 109.101 106.354 111.119 104.684 112.65C103.014 114.042 100.926 114.878 98.42 115.156H84.0128C86.24 116.826 87.3536 119.123 87.3536 122.046V126.014Z" fill="url(#logoInk)"/>
+<path d="M298.827 214.914C298.827 213.244 299.036 211.574 299.454 209.903C299.871 208.094 300.359 206.702 300.915 205.727H299.663C297.157 205.727 295.139 204.962 293.607 203.43C292.076 201.76 291.311 199.672 291.311 197.166C291.311 194.522 292.076 192.503 293.607 191.111C295.139 189.58 297.157 188.814 299.663 188.814H312.608C313.304 188.814 314 188.536 314.696 187.979C315.531 187.422 315.949 186.448 315.949 185.056V178.792C315.949 176.286 316.784 174.198 318.455 172.528C320.125 170.858 322.143 170.022 324.51 170.022C327.155 170.022 329.312 170.858 330.983 172.528C332.653 174.198 333.488 176.286 333.488 178.792V184.847C333.488 186.378 333.906 187.422 334.741 187.979C335.576 188.536 336.272 188.814 336.829 188.814H349.566C352.071 188.814 354.09 189.58 355.621 191.111C357.291 192.503 358.127 194.522 358.127 197.166C358.127 199.672 357.291 201.76 355.621 203.43C354.09 204.962 352.071 205.727 349.566 205.727H348.104C348.8 206.702 349.357 208.024 349.775 209.694C350.331 211.226 350.61 212.966 350.61 214.914C350.61 222.014 348.035 227.93 342.884 232.662C337.873 237.256 331.748 239.553 324.51 239.553C319.916 239.553 315.671 238.509 311.773 236.421C307.875 234.194 304.743 231.27 302.377 227.651C300.011 223.893 298.827 219.647 298.827 214.914ZM410.327 244.146C410.327 246.791 409.491 248.949 407.821 250.619C406.29 252.29 404.341 253.125 401.975 253.125C399.33 253.125 397.242 252.29 395.711 250.619C394.179 248.949 393.414 246.791 393.414 244.146V224.937C393.414 223.823 392.996 222.779 392.161 221.805C391.465 220.691 390.351 220.134 388.82 220.134H386.106C384.714 220.274 383.67 220.83 382.974 221.805C382.278 222.64 381.93 223.684 381.93 224.937V243.729C381.93 246.374 381.164 248.531 379.633 250.202C378.102 251.872 376.014 252.707 373.369 252.707C370.863 252.707 368.845 251.872 367.314 250.202C365.783 248.531 365.017 246.374 365.017 243.729V188.814C365.017 186.17 365.713 184.082 367.105 182.55C368.636 180.88 370.724 180.045 373.369 180.045C376.153 180.045 378.102 180.671 379.215 181.924C380.468 183.177 381.234 184.499 381.512 185.891C381.791 187.144 381.93 188.118 381.93 188.814V199.463C381.93 200.716 382.139 202.038 382.556 203.43C383.113 204.822 384.296 205.518 386.106 205.518H389.029C390.699 205.518 391.813 204.822 392.37 203.43C393.066 202.038 393.414 200.716 393.414 199.463V188.814C393.414 188.118 393.553 187.144 393.831 185.891C394.11 184.499 394.875 183.177 396.128 181.924C397.381 180.671 399.33 180.045 401.975 180.045C404.48 180.045 406.499 180.88 408.03 182.55C409.561 184.082 410.327 186.17 410.327 188.814V244.146ZM314.905 214.706C314.905 217.35 315.879 219.578 317.828 221.387C319.916 223.058 322.143 223.893 324.51 223.893C327.155 223.893 329.451 223.058 331.4 221.387C333.349 219.578 334.323 217.35 334.323 214.706C334.323 211.643 333.349 209.346 331.4 207.815C329.451 206.145 327.155 205.31 324.51 205.31C322.143 205.31 319.916 206.145 317.828 207.815C315.879 209.346 314.905 211.643 314.905 214.706Z" fill="url(#logoInk)"/>
+<path d="M220.421 160C224.458 160 227.659 161.114 230.026 163.341C232.531 165.568 233.784 168.839 233.784 173.154V192.782C233.784 196.679 232.462 199.811 229.817 202.178C227.172 204.544 224.04 205.727 220.421 205.727H205.596C202.951 205.727 201.281 206.354 200.585 207.606C200.028 208.72 199.75 209.834 199.75 210.947V212.409C199.75 213.801 200.028 215.262 200.585 216.794C201.281 218.325 203.16 219.09 206.223 219.09H227.729C230.235 219.09 232.253 219.856 233.784 221.387C235.455 222.918 236.29 225.006 236.29 227.651C236.29 230.157 235.455 232.175 233.784 233.706C232.253 235.098 230.235 235.794 227.729 235.794H195.156C191.537 235.794 188.405 234.611 185.76 232.245C183.115 229.739 181.793 226.538 181.793 222.64V202.804C181.793 198.767 183.185 195.496 185.969 192.99C188.753 190.485 192.094 189.232 195.991 189.232H210.19C212.695 189.232 214.366 188.675 215.201 187.562C216.036 186.448 216.454 185.404 216.454 184.43V182.55C216.454 181.158 216.036 179.906 215.201 178.792C214.505 177.539 212.626 176.913 209.563 176.913H191.189C188.683 176.913 186.595 176.147 184.925 174.616C183.255 173.085 182.419 170.997 182.419 168.352C182.419 165.986 183.255 164.037 184.925 162.506C186.595 160.835 188.683 160 191.189 160H220.421ZM249.235 189.023C249.235 186.239 250.071 184.082 251.741 182.55C253.411 181.019 255.569 180.254 258.214 180.254C260.859 180.254 262.738 180.88 263.851 182.133C265.104 183.386 265.939 184.708 266.357 186.1C266.775 187.353 266.983 188.327 266.983 189.023V199.463C266.983 203.222 268.723 205.101 272.203 205.101H277.632C280.834 205.101 283.061 205.936 284.314 207.606C285.567 209.277 286.193 211.156 286.193 213.244C286.193 215.61 285.427 217.629 283.896 219.299C282.365 220.83 280.277 221.596 277.632 221.596H272.203C268.723 221.596 266.983 223.127 266.983 226.19V244.355C266.983 247 266.079 249.158 264.269 250.828C262.599 252.498 260.58 253.334 258.214 253.334C255.569 253.334 253.411 252.498 251.741 250.828C250.071 249.158 249.235 247 249.235 244.355V189.023ZM261.137 299.478C261.137 301.984 260.302 304.002 258.631 305.534C256.961 307.204 254.873 308.039 252.367 308.039C249.862 308.039 247.774 307.204 246.103 305.534C244.572 304.002 243.807 301.984 243.807 299.478V283.818C243.807 281.174 243.111 279.016 241.719 277.346C240.466 275.814 238.517 275.049 235.872 275.049H214.783C212.139 275.049 209.981 274.283 208.311 272.752C206.779 271.36 206.014 269.342 206.014 266.697C206.014 264.191 206.779 262.242 208.311 260.85C209.981 259.319 212.139 258.554 214.783 258.554H248.191C251.811 258.554 254.873 259.667 257.379 261.894C259.884 263.982 261.137 267.184 261.137 271.499V299.478Z" fill="url(#logoInk)"/>
+<path d="M68 209.068C68 203.778 69.2528 199.115 71.7584 195.078C74.4032 191.042 77.8832 187.91 82.1984 185.682C86.5136 183.316 91.2464 182.133 96.3968 182.133C101.547 182.133 106.28 183.316 110.595 185.682C114.91 187.91 118.39 191.042 121.035 195.078C123.68 199.115 125.002 203.778 125.002 209.068C125.002 214.497 123.68 219.299 121.035 223.475C118.39 227.512 114.91 230.714 110.595 233.08C106.28 235.307 101.547 236.421 96.3968 236.421C91.2464 236.421 86.5136 235.307 82.1984 233.08C77.8832 230.714 74.4032 227.512 71.7584 223.475C69.2528 219.299 68 214.497 68 209.068ZM163.004 244.355C163.004 247 162.169 249.158 160.498 250.828C158.967 252.498 156.879 253.334 154.234 253.334C152.007 253.334 149.989 252.498 148.179 250.828C146.509 249.158 145.674 247 145.674 244.355V237.256C145.674 235.725 145.117 234.611 144.003 233.915C143.029 233.219 141.985 232.871 140.871 232.871H135.86C133.215 232.871 131.058 232.175 129.387 230.783C127.856 229.391 127.09 227.582 127.09 225.354C127.09 222.988 127.717 221.109 128.97 219.717C130.362 218.325 132.658 217.629 135.86 217.629H140.871C144.073 217.629 145.674 216.167 145.674 213.244V209.068C145.674 207.119 145.256 205.866 144.421 205.31C143.586 204.614 142.402 204.266 140.871 204.266H135.86C133.215 204.266 131.058 203.57 129.387 202.178C127.856 200.646 127.09 198.767 127.09 196.54C127.09 194.174 127.717 192.294 128.97 190.902C130.362 189.51 132.658 188.814 135.86 188.814H140.871C141.985 188.814 143.029 188.466 144.003 187.77C145.117 186.935 145.674 185.752 145.674 184.221V181.715C145.674 181.019 145.813 180.045 146.091 178.792C146.509 177.4 147.344 176.147 148.597 175.034C149.85 173.781 151.729 173.154 154.234 173.154C157.018 173.154 159.176 173.92 160.707 175.451C162.238 176.982 163.004 179.07 163.004 181.715V244.355ZM105.584 264.609C105.584 262.103 106.419 260.015 108.09 258.345C109.76 256.674 111.918 255.839 114.562 255.839C116.929 255.839 118.947 256.674 120.618 258.345C122.427 260.015 123.332 262.103 123.332 264.609V277.972C123.332 279.921 123.889 281.73 125.002 283.401C126.255 285.21 128.274 286.115 131.058 286.115H153.19C155.696 286.115 157.784 286.881 159.454 288.412C161.125 289.943 161.96 291.892 161.96 294.258C161.96 296.903 161.125 298.991 159.454 300.522C157.784 302.054 155.696 302.819 153.19 302.819H118.947C115.328 302.819 112.196 301.636 109.551 299.27C106.906 297.042 105.584 293.91 105.584 289.874V264.609ZM85.5392 209.068C85.5392 212.409 86.5832 215.054 88.6712 217.002C90.8984 218.812 93.4736 219.717 96.3968 219.717C99.5984 219.717 102.243 218.812 104.331 217.002C106.419 215.054 107.463 212.409 107.463 209.068C107.463 205.866 106.419 203.361 104.331 201.551C102.243 199.602 99.5984 198.628 96.3968 198.628C93.4736 198.628 90.8984 199.602 88.6712 201.551C86.5832 203.361 85.5392 205.866 85.5392 209.068Z" fill="url(#logoInk)"/>
+<defs>
+<linearGradient id="logoInk" x1="0" y1="0" x2="0" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="0.55" stop-color="#fff0f3"/><stop offset="1" stop-color="#ffc4d2"/></linearGradient>
+<linearGradient id="paint0_linear_11_759" x1="309.864" y1="19.4744" x2="237.654" y2="14.0171" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ffd6e0"/>
+<stop offset="0.2729" stop-color="#f9b8cf"/>
+<stop offset="0.6732" stop-color="#d9a6e6"/>
+<stop offset="1" stop-color="#a9a4f0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_11_759" x1="309.068" y1="30.0246" x2="266.849" y2="26.8339" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ffd6e0"/>
+<stop offset="0.2729" stop-color="#f9b8cf"/>
+<stop offset="0.6732" stop-color="#d9a6e6"/>
+<stop offset="1" stop-color="#a9a4f0"/>
+</linearGradient>
+</defs>
+</svg></h1>
+        <p class="intro__lead reveal" style="--d:4.6s;--dur:1.2s">9월부터 12월까지, 지니의 귀갓길을 따라가 봅니다.<br>가족이 보낸 안부는 하늘의 별이 됩니다.</p>
+        <p class="intro__stats reveal" style="--d:5.1s;--dur:1.2s" id="intro-stats"></p>
+      </div>
+
+      <div class="intro__actions reveal" style="--d:6s;--dur:1.1s">
+        <button class="btn-primary" data-go="prologue">
+          출발하기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="icon-row">
+          <button class="icon-btn" data-go="night" aria-label="하룻밤: 귀갓길을 걷는다">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A7.8 7.8 0 1 1 9.8 4.5a6.2 6.2 0 0 0 9.7 9.7z"/><path d="M17 3.5v3M15.5 5h3"/></svg></span>
+            <span class="label">하룻밤</span>
+          </button>
+          <button class="icon-btn" data-go="sky" aria-label="하늘 지도: 걱정이 어둠 속에 쌓인다">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.7 4.5 4.5 1.7-4.5 1.7L11 15.9l-1.7-4.5L4.8 9.7l4.5-1.7z"/><path d="M18 14l.8 2.1 2.1.8-2.1.8L18 19.8l-.8-2.1-2.1-.8 2.1-.8z"/></svg></span>
+            <span class="label">하늘 지도</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="intro__about" id="intro-about" aria-label="이 작업의 데이터"></div>
+  </div>
+
+  <div class="intro__hint reveal" style="--d:7s;--dur:1s"><span class="intro__cue">↓</span> <b>스크롤하면 이 작업의 데이터</b> · Enter 시작 · M 소리</div>
+</div>
+
+<button id="sound-btn" class="sound-btn" hidden aria-label="소리 끄기 (M)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
+
+<div id="archive" class="archive" hidden>
+  <div class="arc-dock" id="arc-dock">
+  <button type="button" class="arc-pull" id="arc-pull" aria-expanded="false" aria-controls="arc-form"><span class="arc-pull__ico" aria-hidden="true">⌃</span><span id="arc-pull-label">별 보내기</span></button>
+  <form id="arc-form" class="arc-card phone" autocomplete="off">
+    <div class="ph-status" aria-hidden="true"><b id="arc-clock">21:00</b><i class="ph-island"></i><span class="ph-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.6"/><rect x="24" y="4" width="1.6" height="4" rx="0.8"/></svg></span></div>
+    <div class="ph-head"><span class="ph-back" aria-hidden="true">‹</span><b id="arc-room">엄마</b><span class="ph-menu" aria-hidden="true">☰</span></div>
+    <div class="ph-chat">
+      <p class="ph-date"><span id="arc-date">오늘</span></p>
+      <div class="ph-msg"><i class="ph-ava" aria-hidden="true">★</i><div><small class="ph-name">밤하늘</small>
+        <p class="ph-bubble">누구에게 보낼까요?</p>
+        <div class="arc-chips" id="arc-to" role="group" aria-label="받는 사람"></div></div></div>
+      <div class="ph-msg"><i class="ph-ava" aria-hidden="true">★</i><div>
+        <p class="ph-bubble">보통 몇 시에 집에 도착하나요?</p>
+        <div class="ph-bubble ph-time"><div class="arc-time"><output id="arc-time-out">21:00</output><span id="arc-time-sub"></span></div>
+        <input class="arc-range" type="range" id="arc-time" min="720" max="1440" step="10" value="1260" aria-label="귀가 시각"></div></div></div>
+      <div class="ph-msg"><i class="ph-ava" aria-hidden="true">★</i><div>
+        <p class="ph-bubble">어떤 말을 보낼까요?</p>
+        <div class="arc-chips" id="arc-phrases" role="group" aria-label="문장 고르기"></div></div></div>
+    </div>
+    <label class="arc-keep"><input type="checkbox" id="arc-keep" checked> 하늘에 남기기 <small>끄면 보낸 뒤 사라지고 저장되지 않아요</small></label>
+    <div class="arc-input">
+      <span class="ph-plus" aria-hidden="true">+</span>
+      <label class="arc-field"><input id="arc-text" maxlength="30" placeholder="메시지 입력" aria-label="메시지"><small id="arc-count">0/30</small></label>
+      <button type="submit" class="arc-send" id="arc-send" aria-label="보내기" disabled>전송</button>
+    </div>
+    <i class="ph-home" aria-hidden="true"></i>
+  </form>
+  </div>
+  <div class="arc-bar" id="arc-bar" hidden>
+    <button class="arc-btn is-main" data-arc="finish">마무리하기 →</button>
+  </div>
+</div>
+
+<script src="src/mapping.js?v=1213230345"></script>
+<script src="src/data-embedded.js?v=1213230132"></script>
+<script src="src/data.js?v=1213230345"></script>
+<script src="src/motion.js?v=1213230132"></script>
+<script src="src/assets.js?v=1213230132"></script>
+<script src="src/glow.js?v=1213230132"></script>
+<script src="assets/02_background/near/near-data.js?v=1213225228"></script>
+<script src="src/near.js?v=1213230935"></script>
+<script src="src/far.js?v=1213230132"></script>
+<script src="src/sound.js?v=1213230132"></script>
+<script src="src/screen-intro.js?v=1213230132"></script>
+<script src="src/screen-night.js?v=1213230935"></script>
+<script src="src/screen-sky.js?v=1213230132"></script>
+<script src="src/screen-story.js?v=1213230935"></script>
+<script src="src/screen-archive.js?v=1213230132"></script>
+<script src="src/main.js?v=1213230132"></script>
+</body>
+</html>
