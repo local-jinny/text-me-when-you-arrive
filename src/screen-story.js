@@ -702,9 +702,11 @@
   // ---------- 행성 표면: 한 번 만들어 둔 흑백 무늬(256px)를 구 안에 잘라 덮는다
   //   bands 줄무늬(가스 행성) · blots 수채 얼룩 · craters 크레이터 · stipple 점묘 음영(왼쪽 위 빛, 오른쪽 아래로 짙어짐)
   const SURF = {};
-  function surface(kind) {
-    if (SURF[kind]) return SURF[kind];
-    const N = 256, c = document.createElement('canvas'); c.width = c.height = N;
+  function surface(kind, px = 256) {
+    // 점묘는 화면에 그려질 크기(px)에 맞춰 만든다 (확대해도 점이 굵어지지 않게). 2의 거듭제곱으로 묶어 재사용
+    const N = kind === 'stipple' ? Math.min(1024, Math.max(32, 2 ** Math.ceil(Math.log2(px)))) : 256, key = kind + N;
+    if (SURF[key]) return SURF[key];
+    const c = document.createElement('canvas'); c.width = c.height = N;
     const g = c.getContext('2d'), r = G.rng('surf-' + kind);
     if (kind === 'bands') {
       for (let y = 0; y < N; ) {
@@ -733,13 +735,13 @@
       const im = g.createImageData(N, N);
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
         const dx = x / N - 0.31, dy = y / N - 0.29, dist = Math.hypot(dx, dy);    // 빛 받는 점에서 멀수록 어둡게
-        const i = (y * N + x) * 4, dark = r() < G.clamp(dist * 0.85 - 0.12) * 0.75, lit = !dark && r() < G.clamp(0.35 - dist) * 0.5;
-        if (dark) { im.data[i] = 15; im.data[i + 1] = 8; im.data[i + 2] = 40; im.data[i + 3] = 150 + r() * 90; }
+        const i = (y * N + x) * 4, dark = r() < G.clamp(dist * 0.85 - 0.12) * 0.55, lit = !dark && r() < G.clamp(0.35 - dist) * 0.35;
+        if (dark) { im.data[i] = 15; im.data[i + 1] = 8; im.data[i + 2] = 40; im.data[i + 3] = 90 + r() * 90; }
         else if (lit) { im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = 120 + r() * 100; }
       }
       g.putImageData(im, 0, 0);
     }
-    return (SURF[kind] = c);
+    return (SURF[key] = c);
   }
   // 그라디언트 구 (왼쪽 위에서 빛을 받는다) + 바깥 번짐
   //   opt.surf: 표면 무늬 종류, opt.spin: 무늬가 천천히 도는 정도, opt.seed: 천체마다 다른 기울기
@@ -764,7 +766,7 @@
           ctx.restore();
         }
         ctx.globalAlpha *= opt.surf ? 0.75 : 0.55;
-        ctx.drawImage(surface('stipple'), x - r, y - r, r * 2, r * 2);
+        ctx.drawImage(surface('stipple', r * 2 * Math.abs(ctx.getTransform().a)), x - r, y - r, r * 2, r * 2);
         ctx.restore();
         // 테두리 빛 (오른쪽 아래 가장자리에 반사광)
         ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= 0.35;
